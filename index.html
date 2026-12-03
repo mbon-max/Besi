@@ -6,364 +6,374 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Besi TEST">
-<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-title" content="Besichtigung">
+<meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light dark">
-<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Besi TEST</title>
+<title>Besichtigung</title>
 <style>
-:root{--bg:#f2f4f7;--card:#fff;--text:#14181f;--muted:#667085;--line:#dfe3e9;--accent:#0f766e;--on-accent:#fff;--danger:#b42318;--warn:#b54708;--warn-bg:#fef0c7;--ok:#067647;--ok-bg:#dcfae6;--shade:rgba(0,0,0,.5)}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1015;--card:#171b22;--text:#eef1f5;--muted:#8b95a5;--line:#2a303a;--accent:#2dd4bf;--on-accent:#04201c;--danger:#f97066;--warn:#fdb022;--warn-bg:#3a2a0b;--ok:#47cd89;--ok-bg:#0b3121}}
+:root{--bg:#f2f4f7;--card:#fff;--text:#14181f;--muted:#667085;--line:#e1e5eb;--accent:#0f766e;--on-accent:#fff;--danger:#b91c1c;--warn:#f59e0b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1015;--card:#171b22;--text:#eef1f5;--muted:#8b95a5;--line:#2a303a;--accent:#2dd4bf;--on-accent:#04201c;--danger:#f87171}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-button,label,a,input,textarea{touch-action:manipulation}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overscroll-behavior:none}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-header{flex:none;display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--card);border-bottom:1px solid var(--line);min-height:56px}
-header .t{flex:1;min-width:0;padding:0 6px}
+header{flex:none;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--card);border-bottom:1px solid var(--line);min-height:56px}
+header .t{flex:1;min-width:0;padding:0 4px}
 header .t b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .t small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-main{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
-footer#bar{flex:none;display:flex;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--card);border-top:1px solid var(--line)}
-footer#bar .btn{white-space:nowrap;padding:10px 12px}
-.ibtn{appearance:none;border:0;background:transparent;color:var(--accent);min-width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none;font:inherit;padding:0 6px;cursor:pointer}
+header .t small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{appearance:none;border:0;background:transparent;color:var(--accent);width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:none}
 .ibtn:active{background:var(--line)}
-.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:600;padding:10px 14px;border-radius:12px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;text-decoration:none;user-select:none;-webkit-user-select:none}
-.btn:active{filter:brightness(.9)}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.pad{padding:12px 12px calc(env(safe-area-inset-bottom) + 90px)}
+nav#tabs{flex:none;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav#tabs a{flex:1;text-align:center;padding:14px 8px;color:var(--muted);text-decoration:none;font-weight:600}
+nav#tabs a.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+h3{margin:0 0 8px;font-size:18px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:600;padding:11px 14px;border-radius:12px;min-height:46px;text-align:center}
+.btn:active{filter:brightness(.92)}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .btn.danger{color:var(--danger)}
-.btn.big{min-height:56px;font-size:17px}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
-.btn.grow{flex:1}
-.btn:disabled,.btn.off{opacity:.4;pointer-events:none}
-.btn svg{flex:none}
-.pad{padding:12px 12px 24px}
-.muted{color:var(--muted)}.small{font-size:13px}
-h2{font-size:15px;margin:18px 2px 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-h3{margin:0 0 8px;font-size:18px}
+.btn.big{min-height:54px;font-size:17px}
+.btn:disabled{opacity:.4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.stackL{display:flex;flex-direction:column;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none}
 a.card:active{filter:brightness(.95)}
-.stack{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;gap:8px;align-items:center}
-.banner{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--warn-bg);border:1px solid var(--warn);color:var(--text);padding:10px 12px;border-radius:12px;margin-bottom:10px;font:inherit;text-decoration:none;cursor:pointer}
-.banner svg{color:var(--warn);flex:none;margin-top:1px}
-.banner.ok{background:var(--ok-bg);border-color:var(--ok)}.banner.ok svg{color:var(--ok)}
-.banner.info{background:var(--card);border-color:var(--line)}.banner.info svg{color:var(--accent)}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.grey{background:var(--line);color:var(--muted)}
-.newjob{display:flex;gap:8px;margin-bottom:6px}
-.newjob input{flex:1;margin:0}
-.jobs{display:flex;flex-direction:column;gap:8px}
-.job-c .a{font-weight:700;font-size:17px;overflow-wrap:anywhere}
-.job-c .m{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;color:var(--muted);font-size:13px}
-details>summary{list-style:none;cursor:pointer}
-details>summary::-webkit-details-marker{display:none}
-.empty{text-align:center;color:var(--muted);padding:40px 16px}
-input[type=text],input[type=number],input:not([type]),textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 0;display:block}
-textarea{resize:none}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.vh{position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
-label.f{display:block;margin:10px 0 0;font-size:13px;color:var(--muted)}
-.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
-/* Auftrag */
-.job{display:grid;gap:10px;padding:10px 10px 16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"status" "notes" "photos"}
-#jStatus{grid-area:status}#jNotes{grid-area:notes}#jPhotos{grid-area:photos}
-#jStatus:empty{display:none}
-.notes{padding:8px 10px 10px}
-.nhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:2px}
-.notes textarea{min-height:92px;max-height:38vh;border:0;background:transparent;padding:4px 2px;margin:0;line-height:1.45}
-.notes textarea:focus{outline:0}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 8px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tile{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:#20242b;display:block;cursor:pointer}
+.jobs{display:flex;flex-direction:column;gap:10px}
+.jobs .ttl{font-weight:700;font-size:17px}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);box-shadow:0 6px 18px rgba(0,0,0,.25);border-radius:999px;padding:0 22px}
+.banner{display:block;width:100%;text-align:left;background:color-mix(in srgb,var(--warn) 18%,var(--card));border:1px solid var(--warn);color:var(--text);padding:10px 12px;border-radius:12px;margin-bottom:10px;font:inherit}
+.empty{text-align:center;color:var(--muted);padding:48px 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:#000;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tile img{pointer-events:none;-webkit-user-drag:none}
+.tile.ph{opacity:.25}
+.tile.ghost .idx{display:none}
+.tile.ghost{position:fixed;z-index:40;pointer-events:none;transform:scale(1.08);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.labT{appearance:none;display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;padding:10px 2px;min-height:44px}
+.jnote{min-height:60vh;min-height:60dvh;margin-top:0;font-size:17px;line-height:1.5}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
-.tile .idx{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;border-radius:8px;padding:1px 7px;font-variant-numeric:tabular-nums}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:12px;padding:16px 6px 5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile.un .cap{color:#fde68a;font-style:italic}
-.tile.un{outline:3px solid #f59e0b;outline-offset:-3px}
-.tile .spin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9aa3b2;font-size:12px}
-.list{display:flex;flex-direction:column;gap:6px}
-.item{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;user-select:none;-webkit-user-select:none}
+.tile .idx{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;border-radius:8px;padding:1px 7px}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:12px;padding:16px 6px 5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.un{outline:3px solid var(--warn);outline-offset:-3px}
+.tile .note{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;border-radius:8px;padding:1px 6px}
+.list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;user-select:none;-webkit-user-select:none}
 .item.drag{box-shadow:0 8px 24px rgba(0,0,0,.35);border-color:var(--accent);position:relative;z-index:2}
-.item img,.item .noimg{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:#20242b}
+.item img{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none}
 .item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .nm b{color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
 .item .ctl{display:flex;align-items:center}
-.item .ctl button{appearance:none;border:0;background:transparent;color:var(--accent);font-size:18px;width:38px;height:44px;cursor:pointer}
-.handle{touch-action:none;color:var(--muted);width:46px;height:52px;display:flex;align-items:center;justify-content:center;cursor:grab;flex:none}
-.item.grp{background:transparent;border-style:dashed}
-.item.grp .nm{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.03em;color:var(--muted)}
-/* Aufnahme / Ansicht */
-.cap-scr{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"pv" "nm" "chips" "act"}
-.cap-scr .pv{grid-area:pv;position:relative;background:#000;height:34vh;height:34dvh;padding-top:env(safe-area-inset-top)}
-.cap-scr .pv img{width:100%;height:100%;object-fit:contain;display:block}
-.pill{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;border-radius:999px;padding:4px 10px;display:flex;gap:6px;align-items:center}
-.pill.ok{background:#067647}.pill.err{background:#b42318}
-.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;border-radius:999px;padding:4px 10px}
-.cap-scr .nmrow{grid-area:nm;display:flex;gap:6px;align-items:center;padding:8px 10px 4px}
-.cap-scr .nmrow input{margin:0;font-weight:600}
-.cap-scr .chipsWrap{grid-area:chips;overflow:auto;padding:2px 10px 10px;-webkit-overflow-scrolling:touch}
-.cap-scr .act{grid-area:act;display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--card);border-top:1px solid var(--line)}
-.cap-scr .act.v{grid-template-columns:auto auto 1fr auto}
-.cg{margin-top:6px}
-.cgh{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:4px 2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer}
-.chip.x{border-style:dashed}
-.chip.on,.chip:active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-/* Sheets */
-.overlay{position:fixed;inset:0;background:var(--shade);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
-.sheet p{margin:0 0 10px}
-.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;color:inherit;cursor:pointer}
-.step .ico{width:36px;height:36px;border-radius:10px;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
-.step .tx{flex:1;min-width:0}.step .tx b{display:block}.step .tx span{font-size:13px;color:var(--muted)}
-.step.done .ico{color:var(--ok)}
-.dl{display:flex;gap:8px;align-items:center}
-progress{width:100%;height:10px;accent-color:var(--accent)}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:rgba(17,17,17,.88);color:#fff;padding:10px 16px;border-radius:999px;z-index:100;max-width:92%;text-align:center;font-size:15px;pointer-events:none;opacity:0;transition:opacity .2s}
-#toast.on{opacity:1}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:6px 0 10px}.kv b{font-weight:600}
-/* iPhone Duo aufgeklappt / Querformat: zwei Spalten */
-@media (min-width:700px){
-  main.split{overflow:hidden}
-  main.split .job{height:100%;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"status notes" "photos notes";align-content:stretch}
-  main.split #jPhotos{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
-  main.split #jNotes{display:flex;flex-direction:column;min-height:0}
-  main.split #jNotes textarea{flex:1;max-height:none;min-height:0;overflow:auto}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cap-scr{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pv nm" "pv chips" "pv act"}
-  .cap-scr .pv{height:100%;padding-top:0}
-  .cap-scr .nmrow{padding-top:calc(env(safe-area-inset-top) + 10px)}
-  .pad.wide{max-width:760px;margin:0 auto}
+.item .ctl button{appearance:none;border:0;background:transparent;color:var(--accent);font-size:20px;width:38px;height:44px}
+.handle{touch-action:none;color:var(--muted);font-size:26px;width:46px;height:56px;display:flex;align-items:center;justify-content:center;cursor:grab}
+.f{display:block;margin:10px 0 0;font-size:13px;color:var(--muted)}
+input[type=text],input:not([type]),textarea,select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px;display:block}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.labels{display:flex;flex-direction:column;gap:4px;margin:8px 0;max-height:32vh;max-height:32dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;padding:4px}
+.viewer .labels{max-height:20vh;max-height:20dvh}
+.lab{appearance:none;flex:none;text-align:left;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;border-radius:8px;padding:11px 12px;min-height:44px}
+.lab:active{background:var(--line)}
+.lab.sel{background:var(--accent);color:var(--on-accent);font-weight:600}
+.swipe{position:relative;overflow:hidden;border-radius:16px}
+.swipe .del{position:absolute;top:0;right:0;bottom:0;width:96px;border:0;background:var(--danger);color:#fff;font:inherit;font-weight:700;visibility:hidden}
+.swipe.act .del{visibility:visible}
+.swipe .card{position:relative;transition:transform .2s;touch-action:pan-y;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.swipe .card.mv{transition:none}
+.swipe{transition:height .28s ease,margin .28s ease,opacity .28s ease}
+.swipe .card{transition:transform .42s cubic-bezier(.2,1.25,.35,1)}
+.swipe .del{display:flex;align-items:center;justify-content:flex-end;padding-right:20px;transition:width .2s ease}
+.swipe.arm .del,.swipe.gone .del{width:100%}
+.swipe.gone .card{transition:transform .26s ease-in}
+.archLink{display:block;text-align:center;padding:16px;margin-top:8px;color:var(--accent);text-decoration:none;font-weight:600}
+#actbar{flex:none;display:flex;gap:8px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+#actbar .lib{width:64px;flex:none;display:flex;align-items:center;justify-content:center}
+#actbar .cam{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px}
+.tbtn{appearance:none;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:4px;border-radius:10px}
+.tbtn:active{background:var(--line)}
+.pill{appearance:none;flex:none;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:15px;font-weight:600;border-radius:999px;padding:8px 14px;min-height:40px}
+.pill.ok{border-color:var(--line);color:var(--muted)}
+.step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.step.done .num{background:var(--accent);color:var(--on-accent)}
+.step .sb{flex:1;min-width:0}
+.step .sb>b{display:block;margin-bottom:2px}
+.step .stack{margin-top:8px}
+.okbox{margin:12px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--text);font-weight:700;text-align:center}
+details.howto,details.more{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details summary{font-weight:600;color:var(--accent);cursor:pointer}
+details.howto ol{margin:8px 0 0;padding-left:20px}
+details.howto li{margin:4px 0}
+.namer{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;animation:nIn .2s ease-out}
+.namer.out{opacity:0;transition:opacity .18s}
+@keyframes nIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.nTop{flex:none;display:flex;align-items:center;gap:2px;padding:calc(env(safe-area-inset-top) + 4px) 6px 4px;background:var(--card);border-bottom:1px solid var(--line)}
+.nTop .nCnt{flex:1;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nTools{display:flex}
+.nTools .ibtn.d{color:var(--danger)}
+.nImg{flex:none;height:32vh;height:32dvh;background:#000;display:flex;align-items:center;justify-content:center;transition:height .2s ease;overflow:hidden}
+.nImg img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.namer.typing .nImg{height:80px}
+.namer.zoom .nImg{flex:1;height:auto}
+.namer.zoom .nBody{display:none}
+.nBody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 16px}
+.nHead{position:sticky;top:0;z-index:1;background:var(--bg);padding:10px 0 8px}
+.nField{display:flex;gap:8px;align-items:center}
+.sugg{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:8px;align-items:center;scrollbar-width:none}
+.sugg::-webkit-scrollbar{display:none}
+.sugg:empty{display:none}
+.sgl{flex:none;font-size:13px;color:var(--muted)}
+.sg{flex:none;appearance:none;border:1px solid var(--accent);background:var(--card);color:var(--text);font:inherit;font-size:15px;border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.sg b,.lbM b{color:var(--accent);font-weight:700}
+.lbM.sel b{color:inherit}
+.sg.sel{background:var(--accent);color:var(--on-accent)}
+.sg:active{background:var(--line)}
+.nField input{margin:0;flex:1;min-width:0;font-size:17px}
+.nField .btn{flex:none}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lbM{min-width:0;appearance:none;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:16px;font-weight:500;text-align:left;padding:12px;min-height:56px;line-height:1.2;overflow-wrap:anywhere;transition:background .12s,color .12s}
+.lbM:active{background:var(--line)}
+.lbM.sel{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.nClr{flex:none;width:40px;height:40px;color:var(--muted);visibility:hidden}
+.nBar .save{flex:1.6;font-size:17px}
+.nBar .nav svg{display:block;margin:auto}
+.nBar .btn{font-size:15px}
+.nBar .btn.nav{flex:0 0 56px;font-size:24px;padding:0}
+.save.pulse{animation:pulse .45s ease}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.nBar{flex:none;display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:var(--card);border-top:1px solid var(--line)}
+.nBar .btn{flex:1;min-width:0;padding-left:6px;padding-right:6px}
+.btn:disabled{opacity:.35}
+@media(min-width:700px){
+  .namer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .nTop,.nBar{grid-column:1/-1}
+  .nImg,.namer.typing .nImg{height:auto}
+  .namer.zoom .nImg{grid-column:1/-1}
+  .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.crows{border-top:1px solid var(--line)}
+.crow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.crow .num{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.crow.done .num{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.crow.warn .num{background:var(--warn);border-color:var(--warn);color:#000}
+.crow .sb{flex:1;min-width:0}
+.linkbtn{appearance:none;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;padding:0;text-decoration:underline}
+.fb{margin:14px 0 4px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));text-align:center;animation:fbIn .35s cubic-bezier(.2,1.3,.4,1)}
+.fb .big{display:block;font-size:34px;line-height:1;color:var(--accent);margin-bottom:6px}
+@keyframes fbIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.split #colN{position:sticky;top:0}
+.split .pad{padding-bottom:24px}
+.split .grid{grid-template-columns:repeat(4,1fr)}
+.split .jnote{min-height:calc(100dvh - 220px)}
+.addrow{display:flex;gap:8px;align-items:center;margin:4px 0 8px}
+.addrow input{margin:0;flex:1}
+.addrow .btn{flex:none}
+.lablist{border:1px solid var(--line);border-radius:12px;max-height:50vh;overflow-y:auto}
+.lrow{display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--card);user-select:none;-webkit-user-select:none}
+.lrow:last-child{border-bottom:0}
+.lrow.drag{box-shadow:0 8px 24px rgba(0,0,0,.3);position:relative;z-index:2}
+.lrow .handle{width:44px;height:48px;touch-action:none}
+.lrow .lname{flex:1;min-width:0;appearance:none;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;padding:12px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .ldel{appearance:none;border:0;background:transparent;color:var(--danger);font-size:18px;width:44px;height:48px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.prev{background:#000;border-radius:12px;overflow:hidden;margin-bottom:8px}
+.prev img{display:block;width:100%;max-height:30vh;object-fit:contain}
+.note-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}
+.note-card textarea{margin:0;min-height:90px;border:0;background:transparent;padding:4px}
+.note-card .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.viewer{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column}
+.viewer .vTop{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 4px) 6px 4px}
+.viewer .vTop .ibtn{color:#fff}
+.viewer .vImg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.viewer .vImg img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .vPanel{background:var(--card);color:var(--text);padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}
+.viewer .vPanel input,.viewer .vPanel textarea{margin-top:0}
+.viewer .vPanel textarea{margin-top:6px}
+.vBtns{display:flex;justify-content:space-between;margin-top:6px}
+.vBtns .ibtn{width:52px;color:var(--accent)}
+.vBtns .ibtn.d{color:var(--danger)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 90px);background:#111c;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;z-index:100;max-width:90%;text-align:center;font-size:15px;pointer-events:none;opacity:0;transition:opacity .2s}
+#toast.on{opacity:1}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+.st{font-size:13px;margin-top:6px}
+.okTxt{color:var(--accent);font-weight:600}
+.warnTxt{color:#b45309;font-weight:600}
+@media(prefers-color-scheme:dark){.warnTxt{color:#fbbf24}}
 </style>
 </head>
 <body>
-<div id="app" style="border-top:4px solid #ea580c">
+<div id="app">
   <header id="hdr"></header>
   <main id="main"></main>
-  <footer id="bar" hidden></footer>
+  <div id="actbar" hidden></div>
+  <nav id="tabs" hidden></nav>
 </div>
 <div id="modal"></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="inCam" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
-<input type="file" id="inLib" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
-<input type="file" id="inRestore" class="vh" accept=".zip,application/zip,application/x-zip-compressed" multiple tabindex="-1" aria-hidden="true">
+<div id="toast" role="status"></div>
+<input type="file" id="inCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="inLib" accept="image/*" multiple hidden>
+<input type="file" id="inRestore" accept=".zip,application/zip" hidden>
 
 <script>
 'use strict';
-/* =====================================================================
-   Besichtigung 2.0 – Fotos pro Auftrag aufnehmen, benennen, sortieren,
-   sichern und für LORA exportieren. Alle Daten bleiben auf dem Gerät.
-   Fotos werden als ArrayBuffer gespeichert (nie als Blob) und nach jedem
-   Speichern zurückgelesen und per Prüfsumme kontrolliert.
-   ===================================================================== */
-const APP_VERSION='2.0.1-test';
-const DB_NAME='besi-test',DB_VER=1; /* TEST-AUSGABE: eigener Speicher */
-const V1_DB='besichtigung';
-
-/* ---------- Kleinkram ---------- */
+/* ====================== Grundlagen ====================== */
+const APP_VERSION='1.8.0';
 const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));
-const now=()=>Date.now();
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const pad2=n=>String(n).padStart(2,'0');
-const fmtDate=t=>{const d=new Date(t);return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear();};
-const fmtDT=t=>{const d=new Date(t);return fmtDate(t)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());};
-const isoDate=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());};
-const fmtSize=b=>b>=1e9?(b/1e9).toFixed(2).replace('.',',')+' GB':b>=1e6?(b/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1e3))+' KB';
-const plural=(n,a,b)=>n+' '+(n===1?a:b);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+const fmtDate=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fmtDT=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const isoDate=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const fmtSize=b=>b>=1e9?(b/1e9).toFixed(2)+' GB':b>=1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const safe=s=>String(s||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/\s+/g,' ').trim().slice(0,80);
 const byOrder=(a,b)=>(a.order-b.order)||(a.created-b.created);
-const isStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
-const ic=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ic=(p)=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICON={
   back:ic('<path d="M15 5l-7 7 7 7"/>'),
-  gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-  more:ic('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
-  cam:ic('<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.7l1.3-2h7l1.3 2h1.7A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.8"/>'),
-  img:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
-  check:ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),
-  warn:ic('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>'),
-  info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'),
+  sliders:ic('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+  edit:ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
   trash:ic('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'),
+  rotate:ic('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'),
+  share:ic('<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/>'),
   prev:ic('<path d="M15 5l-7 7 7 7"/>'),
   next:ic('<path d="M9 5l7 7-7 7"/>'),
   close:ic('<path d="M6 6l12 12M18 6L6 18"/>'),
-  grip:ic('<path d="M5 9h14M5 15h14"/>'),
-  photos:ic('<circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>'),
-  cloud:ic('<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18z"/>'),
-  upload:ic('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>'),
-  archive:ic('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>'),
-  shield:ic('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>')
+  camera:ic('<path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/>'),
+  image:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>')
 };
+let urls=[];
+const objUrl=b=>{const u=URL.createObjectURL(b);urls.push(u);return u;};
+const freeUrls=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[];};
 let toastT;
-function toast(msg,ms=2800){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms);}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ---------- Prüfsumme CRC32 (für Speicherkontrolle und ZIP) ---------- */
-const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-function crc32(data){const u8=data instanceof Uint8Array?data:new Uint8Array(data);let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
-
-/* =====================================================================
-   Datenbank (IndexedDB). Bilder liegen als ArrayBuffer in "images".
-   Jede Schreib-Transaktion gilt erst nach "complete" als erledigt.
-   ===================================================================== */
-let db=null,dbOpening=null;
+/* ====================== Datenbank (IndexedDB) ====================== */
+let db;
 function openDB(){return new Promise((res,rej)=>{
-  let r;try{r=indexedDB.open(DB_NAME,DB_VER);}catch(e){return rej(e);}
-  r.onupgradeneeded=()=>{const d=r.result,has=n=>d.objectStoreNames.contains(n);
-    if(!has('jobs'))d.createObjectStore('jobs',{keyPath:'id'});
-    if(!has('photos'))d.createObjectStore('photos',{keyPath:'id'}).createIndex('jobId','jobId');
-    if(!has('images'))d.createObjectStore('images',{keyPath:'id'});
-    if(!has('thumbs'))d.createObjectStore('thumbs',{keyPath:'id'});
-    if(!has('notes'))d.createObjectStore('notes',{keyPath:'jobId'});
-    if(!has('meta'))d.createObjectStore('meta',{keyPath:'key'});};
-  r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{try{d.close();}catch{}if(db===d)db=null;};d.onclose=()=>{if(db===d)db=null;};res(d);};
-  r.onerror=()=>rej(r.error||new Error('Datenbank lässt sich nicht öffnen'));
-  r.onblocked=()=>toast('Bitte andere offene Fenster der App schließen');
-});}
-async function ensureDB(){if(db)return db;if(!dbOpening)dbOpening=openDB().then(d=>{db=d;return d;}).finally(()=>{dbOpening=null;});return dbOpening;}
-const isConnErr=e=>!!e&&(e.name==='InvalidStateError'||e.name==='UnknownError'||/connection|lost|closing|closed|server/i.test(e.message||''));
-function rawTx(names,mode,fn){return new Promise((res,rej)=>{
-  let t;try{t=mode==='readwrite'?db.transaction(names,mode,{durability:'strict'}):db.transaction(names,mode);}catch(e){return rej(e);}
-  const o={};names.forEach(n=>o[n]=t.objectStore(n));let out;
-  try{out=fn(o,t);}catch(e){try{t.abort();}catch{}return rej(e);}
-  t.oncomplete=()=>{try{res(typeof out==='function'?out():out instanceof IDBRequest?out.result:Array.isArray(out)&&out.length&&out[0] instanceof IDBRequest?out.map(r=>r.result):out);}catch(e){rej(e);}};
-  t.onerror=e=>{e&&e.preventDefault&&e.preventDefault();};
-  t.onabort=()=>rej(t.error||new Error('Datenbank-Vorgang abgebrochen'));
-});}
-async function tx(names,mode,fn){
-  await ensureDB();
-  try{return await rawTx(names,mode,fn);}
-  catch(e){if(!isConnErr(e))throw e;
-    console.warn('DB-Verbindung neu aufbauen',e);try{db&&db.close();}catch{}db=null;await ensureDB();return rawTx(names,mode,fn);}
+  const r=indexedDB.open('besichtigung',1);
+  r.onupgradeneeded=()=>{const d=r.result;
+    d.createObjectStore('jobs',{keyPath:'id'});
+    d.createObjectStore('photos',{keyPath:'id'}).createIndex('jobId','jobId');
+    d.createObjectStore('blobs',{keyPath:'id'});
+    d.createObjectStore('notes',{keyPath:'id'}).createIndex('jobId','jobId');
+    d.createObjectStore('meta',{keyPath:'key'});};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+const rq=req=>new Promise((res,rej)=>{req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});
+const st=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
+const dbGet=(s,k)=>rq(st(s).get(k));
+const dbPut=(s,v)=>rq(st(s,'readwrite').put(v));
+const dbDel=(s,k)=>rq(st(s,'readwrite').delete(k));
+const dbAll=s=>rq(st(s).getAll());
+const dbByJob=(s,id)=>rq(st(s).index('jobId').getAll(id));
+function dbTx(stores,fn){return new Promise((res,rej)=>{
+  const t=db.transaction(stores,'readwrite');const o={};stores.forEach(n=>o[n]=t.objectStore(n));
+  try{fn(o);}catch(e){try{t.abort();}catch{}rej(e);return;}
+  t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('Datenbank-Fehler'));});}
+/* Bilder werden als ArrayBuffer gespeichert (nicht als Blob): In WebKit können Blob-Dateien in IndexedDB verloren gehen ("The object can not be found here"). */
+const toBlob=d=>d instanceof Blob?d:new Blob([d],{type:'image/jpeg'});
+async function getFull(id){try{const r=await dbGet('blobs',id);return r?toBlob(r.data||r.blob):null;}catch(e){console.error(e);return null;}}
+async function storePhoto(rec,fullBuf){
+  await dbTx(['photos','blobs'],s=>{s.photos.put(rec);s.blobs.put({id:rec.id,data:fullBuf});});
+  const chk=await dbGet('blobs',rec.id);   // Kontrolle: wirklich lesbar gespeichert?
+  if(!chk||!chk.data||chk.data.byteLength!==fullBuf.byteLength)throw new Error('Speicher des Geräts nimmt das Foto nicht zuverlässig an');
 }
-const dbGet=(s,k)=>tx([s],'readonly',o=>o[s].get(k));
-const dbAll=s=>tx([s],'readonly',o=>o[s].getAll());
-const dbPut=(s,v)=>tx([s],'readwrite',o=>{o[s].put(v);});
-const photosOf=jobId=>tx(['photos'],'readonly',o=>o.photos.index('jobId').getAll(jobId)).then(l=>l.sort(byOrder));
-async function getMeta(k,d){const r=await dbGet('meta',k);return r===undefined?d:r.value;}
+const getMeta=async(k,def)=>{const r=await dbGet('meta',k);return r?r.value:def;};
 const setMeta=(k,v)=>dbPut('meta',{key:k,value:v});
-async function patch(store,key,fnOrObj){return tx([store],'readwrite',o=>{const r=o[store].get(key);r.onsuccess=()=>{if(!r.result)return;if(typeof fnOrObj==='function')fnOrObj(r.result);else Object.assign(r.result,fnOrObj);o[store].put(r.result);};return ()=>r.result;});}
-const touchJob=id=>patch('jobs',id,j=>{j.updated=now();});
-const asBuf=b=>b instanceof ArrayBuffer?b:(b&&b.buffer instanceof ArrayBuffer?b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength):null);
 
-/* ---------- Einstellungen und Textbausteine ---------- */
-const DEFAULT_SETTINGS={loraMB:50,targetKB:1000,umlaut:false,quick:false};
-let S={...DEFAULT_SETTINGS};
-const G=n=>({t:'g',n}),B=(n,x)=>({t:'b',n,x:!!x});
-const DEFAULT_LABELS=[
-  G('Lage und Außen'),B('Straßenansicht'),B('Ansicht Straßenseite'),B('Ansicht Gartenseite'),B('Seitenansicht'),B('Umgebung'),B('Zufahrt'),
-  G('Gebäudehülle'),B('Fassade'),B('Dach'),B('Fenster'),B('Hauseingang'),B('Balkon'),B('Terrasse'),
-  G('Allgemeinflächen'),B('Treppenhaus'),B('Eingang WE',true),B('Flur'),B('Briefkästen'),B('Klingelanlage'),
-  G('Wohnräume'),B('Wohnzimmer'),B('Essbereich'),B('Küche'),B('Schlafzimmer'),B('Kinderzimmer'),B('Arbeitszimmer'),B('Bad'),B('Gäste-WC'),B('Abstellraum'),
-  G('Keller und Technik'),B('Keller'),B('Heizung'),B('Typenschild Heizung'),B('Warmwasser'),B('Zählerschrank'),B('Hausanschlüsse'),
-  G('Dach und Nebengebäude'),B('Dachboden'),B('Spitzboden'),B('Garage'),B('Stellplatz'),B('Nebengebäude'),B('Garten'),
-  G('Zustand'),B('Bauschaden'),B('Feuchtigkeit'),B('Riss'),B('Modernisierung'),B('Ausstattungsdetail')];
-let LABELS=DEFAULT_LABELS.map(l=>({...l}));
-async function loadPrefs(){S={...DEFAULT_SETTINGS,...(await getMeta('settings',{}))};const l=await getMeta('labels',null);if(Array.isArray(l)&&l.length)LABELS=l;}
-const saveSettings=()=>setMeta('settings',S);
-const saveLabels=()=>setMeta('labels',LABELS);
+const DEFAULT_LABELS=['Straßenansicht','Ansicht Straßenseite','Ansicht Gartenseite','Seitenansicht','Umgebung','Zufahrt','Fassade','Dach','Fenster','Hauseingang','Balkon','Terrasse','Treppenhaus','Eingang WE','Flur','Briefkästen','Klingelanlage','Wohnzimmer','Essbereich','Küche','Schlafzimmer','Kinderzimmer','Arbeitszimmer','Bad','Gäste-WC','Abstellraum','Keller','Heizung','Typenschild Heizung','Warmwasser','Zählerschrank','Hausanschlüsse','Dachboden','Spitzboden','Garage','Stellplatz','Nebengebäude','Garten','Bauschaden','Feuchtigkeit','Riss','Modernisierung','Ausstattungsdetail'];
+const getLabels=()=>getMeta('labels',DEFAULT_LABELS);
+const getRecent=()=>getMeta('recentNames',[]);
+async function rememberRecent(name){name=(name||'').trim();if(!name)return;const r=(await getRecent()).filter(x=>x!==name);r.unshift(name);await setMeta('recentNames',r.slice(0,8));}
+const normTxt=t=>String(t||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'s');
+function rankLabel(l,q){const n=normTxt(l);if(n.startsWith(q))return 0;if(n.split(/[\s\-\/(),.]+/).some(w=>w.startsWith(q)))return 1;return n.includes(q)?2:-1;}
+function hlLabel(l,q){const i=normTxt(l).indexOf(q);if(!q||i<0)return esc(l);return esc(l.slice(0,i))+'<b>'+esc(l.slice(i,i+q.length))+'</b>'+esc(l.slice(i+q.length));}
+async function rememberLabel(name){const l=await getLabels();if(!l.includes(name)){l.push(name);await setMeta('labels',l.slice(-80));}}
 
-/* =====================================================================
-   Foto speichern: Original-Bytes ablegen, zurücklesen, Prüfsumme prüfen.
-   ===================================================================== */
-async function storeImage({id,jobId,buf,type,created,name}){
-  const len=buf.byteLength,crc=crc32(buf);
-  const rec={id,jobId,name:name||'',order:0,created,len,crc,type:type||'image/jpeg',inPhotos:0,inZip:0};
-  await tx(['photos','images','jobs'],'readwrite',o=>{
-    const r=o.photos.index('jobId').getAll(jobId);
-    r.onsuccess=()=>{const ex=r.result.find(p=>p.id===id);rec.order=ex?ex.order:r.result.reduce((m,p)=>Math.max(m,p.order||0),0)+1;if(ex&&ex.name&&!rec.name)rec.name=ex.name;o.photos.put(rec);o.images.put({id,buf,len,crc});};
-    const j=o.jobs.get(jobId);j.onsuccess=()=>{if(j.result){j.result.updated=now();o.jobs.put(j.result);}};
-  });
-  await verifyImage(id,len,crc);
-  return rec;
+function wireLabels(root,input,startOpen){
+  const btns=[...root.querySelectorAll('.lab')];
+  let tog=root.previousElementSibling;
+  if(!tog||!tog.classList.contains('labT')){tog=document.createElement('button');tog.className='labT';root.before(tog);}
+  const setOpen=o=>{root.hidden=!o;tog.textContent=o?'Textbausteine ausblenden ▴':'Textbausteine ▾';};
+  const mark=()=>btns.forEach(b=>b.classList.toggle('sel',b.dataset.l===input.value.trim()));
+  btns.forEach(b=>b.onclick=()=>{input.value=b.dataset.l;mark();setOpen(false);});
+  tog.onclick=()=>setOpen(root.hidden);
+  input.addEventListener('input',mark);
+  root._mark=mark;root._open=setOpen;mark();setOpen(startOpen!==false);
 }
-async function verifyImage(id,len,crc){
-  const r=await tx(['images'],'readonly',o=>o.images.get(id));
-  const b=r&&asBuf(r.buf);
-  if(!b)throw new Error('Foto ist nach dem Speichern nicht lesbar');
-  if(b.byteLength!==len)throw new Error('Gespeicherte Größe stimmt nicht');
-  if(crc32(b)!==crc)throw new Error('Prüfsumme stimmt nicht');
-  const p=await dbGet('photos',id);if(!p)throw new Error('Fotodaten fehlen');
-  return true;
+async function touchJob(id){const j=await dbGet('jobs',id);if(j){j.updated=Date.now();await dbPut('jobs',j);}}
+async function updatePhoto(id,patch){const r=await dbGet('photos',id);if(!r)return null;Object.assign(r,patch);await dbPut('photos',r);await touchJob(r.jobId);return r;}
+async function markExported(jobId,t){const j=await dbGet('jobs',jobId);if(j){j.lastExport=t;await dbPut('jobs',j);}}
+const saveState=j=>!j.lastExport?'never':(j.updated>j.lastExport?'dirty':'ok');
+const saveBadge=j=>{const s=saveState(j);return s==='ok'?`<span class="okTxt">✓ gesichert ${fmtDT(j.lastExport)}</span>`:`<span class="warnTxt">⚠ ${s==='never'?'noch nicht gesichert':'seit der Sicherung geändert'}</span>`;};
+async function nextOrder(jobId){const l=await dbByJob('photos',jobId);return l.reduce((m,p)=>Math.max(m,p.order||0),0)+1;}
+async function deletePhoto(id){const r=await dbGet('photos',id);await dbTx(['photos','blobs'],s=>{s.photos.delete(id);s.blobs.delete(id);});if(r)await touchJob(r.jobId);}
+async function deleteJob(id){
+  const pids=await rq(st('photos').index('jobId').getAllKeys(id));
+  const nids=await rq(st('notes').index('jobId').getAllKeys(id));
+  await dbTx(['jobs','photos','blobs','notes'],s=>{s.jobs.delete(id);pids.forEach(k=>{s.photos.delete(k);s.blobs.delete(k);});nids.forEach(k=>s.notes.delete(k));});
 }
-async function storeVerified(args){
-  try{return await storeImage(args);}
-  catch(e){if(e&&e.name==='QuotaExceededError')throw new Error('Speicher des iPhones ist voll');
-    console.warn('Speichern wiederholen',e);await sleep(250);
-    try{return await storeImage(args);}catch(e2){throw e2&&e2.name==='QuotaExceededError'?new Error('Speicher des iPhones ist voll'):e2;}}
+async function saveOrder(ids){
+  const recs=await Promise.all(ids.map(id=>dbGet('photos',id)));
+  await dbTx(['photos'],s=>{recs.forEach((r,i)=>{if(r){r.order=i+1;s.photos.put(r);}});});
+  const f=recs.find(Boolean);if(f)await touchJob(f.jobId);
 }
-async function deletePhoto(id){await tx(['photos','images','thumbs'],'readwrite',o=>{o.photos.delete(id);o.images.delete(id);o.thumbs.delete(id);});}
-async function saveOrder(ids){await tx(['photos'],'readwrite',o=>{ids.forEach((id,i)=>{const r=o.photos.get(id);r.onsuccess=()=>{if(r.result){r.result.order=i+1;o.photos.put(r.result);}};});});}
-async function imageBlob(p){const r=await dbGet('images',p.id);const b=r&&asBuf(r.buf);if(!b)throw new Error('Foto '+(p.name||p.id)+' nicht lesbar');return new Blob([b],{type:p.type||'image/jpeg'});}
 
-/* ---------- Bildverarbeitung (Vorschaubilder, Export) ---------- */
-function decodeBlob(blob){return new Promise((res,rej)=>{
-  const u=URL.createObjectURL(blob),i=new Image();
-  i.onload=()=>res({img:i,url:u});i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Bild lässt sich nicht lesen'));};i.src=u;});}
-function drawScaled(img,maxEdge){
+/* ====================== Bildverarbeitung ====================== */
+function loadImg(blob){return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(blob);const i=new Image();
+  i.onload=()=>res({img:i,url:u});
+  i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Bild konnte nicht gelesen werden'));};
+  i.src=u;});}
+function canvasBlob(c,q){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Bild konnte nicht kodiert werden')),'image/jpeg',q));}
+async function scaleJpeg(img,maxEdge,q){
   const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,maxEdge/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
-  const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c;}
-const canvasJpeg=(c,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('JPEG-Erzeugung fehlgeschlagen')),'image/jpeg',q));
-async function makeThumb(blob){const {img,url}=await decodeBlob(blob);try{const c=drawScaled(img,360);const b=await canvasJpeg(c,.72);c.width=c.height=0;return b;}finally{URL.revokeObjectURL(url);}}
-/* Export: JPEG mit ca. Zielgröße (Standard 1 MB) */
-async function encodeTarget(blob,target){
-  const isJpeg=/jpe?g/i.test(blob.type||'');
-  const {img,url}=await decodeBlob(blob);
-  try{
-    const edge=Math.max(img.naturalWidth,img.naturalHeight);
-    if(isJpeg&&blob.size<=target*1.15&&edge<=4096)return blob;
-    const steps=[[2560,.86],[2560,.78],[2240,.74],[2048,.7],[1800,.68],[1600,.65],[1280,.62]];
-    let c=null,ce=0,best=null;
-    for(const [e,q] of steps){if(e!==ce){if(c)c.width=c.height=0;c=drawScaled(img,e);ce=e;}
-      best=await canvasJpeg(c,q);if(best.size<=target*1.15)break;}
-    if(c)c.width=c.height=0;return best;
-  }finally{URL.revokeObjectURL(url);}
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const out={blob:await canvasBlob(c,q),w:c.width,h:c.height};c.width=c.height=0;return out;}
+async function ingest(file){
+  const {img,url}=await loadImg(file);
+  try{const full=await scaleJpeg(img,2048,0.85);const thumb=await scaleJpeg(img,420,0.8);
+    return {full:full.blob,thumb:thumb.blob,w:full.w,h:full.h};}
+  finally{URL.revokeObjectURL(url);}
 }
-/* Vorschaubilder im Hintergrund erzeugen, eins nach dem anderen */
-const thumbQ=[];let thumbBusy=false;
-function queueThumb(id,src){if(!thumbQ.some(t=>t.id===id))thumbQ.push({id,src});runThumbs();}
-async function runThumbs(){
-  if(thumbBusy)return;thumbBusy=true;
-  try{while(thumbQ.length){const {id,src}=thumbQ.shift();
-    try{let blob=src;if(!blob){const p=await dbGet('photos',id);if(!p)continue;blob=await imageBlob(p);}
-      const t=await makeThumb(blob);const buf=await t.arrayBuffer();
-      const kept=await tx(['photos','thumbs'],'readwrite',o=>{const r=o.photos.get(id);r.onsuccess=()=>{if(r.result)o.thumbs.put({id,buf});};return ()=>!!r.result;});
-      if(kept)setTileThumb(id,buf);}
-    catch(e){console.warn('Vorschaubild',id,e);}
-    await sleep(20);}}
-  finally{thumbBusy=false;}
+async function makeThumb(blob){const {img,url}=await loadImg(blob);try{return (await scaleJpeg(img,420,0.8)).blob;}finally{URL.revokeObjectURL(url);}}
+async function rotateBlob(blob){
+  const {img,url}=await loadImg(blob);
+  try{const c=document.createElement('canvas');c.width=img.naturalHeight;c.height=img.naturalWidth;
+    const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(Math.PI/2);x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+    const out=await canvasBlob(c,0.9);const w=c.width,h=c.height;c.width=c.height=0;return {blob:out,w,h};}
+  finally{URL.revokeObjectURL(url);}
 }
 
-/* =====================================================================
-   ZIP (unkomprimiert, ohne Bibliothek) – Schreiben und Lesen
-   ===================================================================== */
+/* ====================== ZIP (ohne Kompression, ohne Bibliothek) ====================== */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
 async function buildZip(files,progress){
   const enc=new TextEncoder(),parts=[],cds=[];let off=0;
   const d=new Date(),dt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
   for(let i=0;i<files.length;i++){
     const f=files[i];progress&&progress(i+1,files.length);
-    let data=f.data;if(data instanceof Blob)data=await data.arrayBuffer();else if(typeof data==='string')data=enc.encode(data);
-    const u8=data instanceof Uint8Array?data:new Uint8Array(data);
-    const nb=enc.encode(f.name),crc=f.crc!=null?f.crc:crc32(u8),size=u8.length;
+    const nb=enc.encode(f.name),crc=crc32(new Uint8Array(await f.blob.arrayBuffer())),size=f.blob.size;
     const lh=new DataView(new ArrayBuffer(30));
     lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
     lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);
     lh.setUint16(26,nb.length,true);lh.setUint16(28,0,true);
-    parts.push(lh.buffer,nb,u8);
+    parts.push(lh.buffer,nb,f.blob);
     const cd=new DataView(new ArrayBuffer(46));
     cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,0,true);
     cd.setUint16(12,dt,true);cd.setUint16(14,dd,true);cd.setUint32(16,crc,true);cd.setUint32(20,size,true);cd.setUint32(24,size,true);
     cd.setUint16(28,nb.length,true);cd.setUint32(42,off,true);
-    cds.push(cd.buffer,nb);off+=30+nb.length+size;
-    if(off>0xF0000000)throw new Error('ZIP wird zu groß');
+    cds.push(cd.buffer,nb);
+    off+=30+nb.length+size;
   }
   const cdSize=cds.reduce((s,p)=>s+(p.byteLength??p.length),0);
   const end=new DataView(new ArrayBuffer(22));
@@ -378,55 +388,24 @@ async function readZip(file){
   const count=tail.getUint16(e+10,true),cdSize=tail.getUint32(e+12,true),cdOff=tail.getUint32(e+16,true);
   const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()),dec=new TextDecoder(),out={};let p=0;
   for(let i=0;i<count;i++){
-    if(cd.getUint32(p,true)!==0x02014b50)throw new Error('ZIP-Datei beschädigt');
-    const method=cd.getUint16(p+10,true),crc=cd.getUint32(p+16,true),csize=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),el=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
-    const name=dec.decode(new Uint8Array(cd.buffer,cd.byteOffset+p+46,nl));p+=46+nl+el+cl;
-    if(name.endsWith('/'))continue;
+    if(cd.getUint32(p,true)!==0x02014b50)throw new Error('ZIP beschädigt');
+    const method=cd.getUint16(p+10,true),csize=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),el=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
+    const name=dec.decode(new Uint8Array(cd.buffer,p+46,nl));p+=46+nl+el+cl;
+    if(method!==0)throw new Error('Nur Backups aus dieser App werden unterstützt');
     const lh=new DataView(await file.slice(lo,lo+30).arrayBuffer());
     const start=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);
-    out[name]={method,crc,blob:file.slice(start,start+csize)};
+    out[name]=file.slice(start,start+csize);
   }
   return out;
 }
 
-/* ---------- Dateinamen ---------- */
-function safeName(s){
-  let t=String(s||'').normalize('NFC');
-  if(S.umlaut)t=t.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss');
-  return t.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g,'-').replace(/\s+/g,' ').trim().replace(/^\.+/,'').replace(/[. ]+$/,'').slice(0,80);
-}
-const extOf=type=>/png/i.test(type)?'png':/heic|heif/i.test(type)?'heic':'jpg';
-function numberedNames(photos,useOrigExt){
-  const n=Math.max(2,String(photos.length).length);
-  return photos.map((p,i)=>`${String(i+1).padStart(n,'0')}_${safeName(p.name)||'Foto'}.${useOrigExt?extOf(p.type):'jpg'}`);
-}
-function splitPackages(items,limit){const out=[];let cur=[],sz=0;for(const it of items){if(cur.length&&sz+it.size>limit){out.push(cur);cur=[];sz=0;}cur.push(it);sz+=it.size;}if(cur.length)out.push(cur);return out;}
-
-/* =====================================================================
-   Sicherungsstatus
-   ===================================================================== */
-function jobState(photos,note){
-  const text=(note&&note.text||'').trim();
-  const open=photos.filter(p=>!p.inPhotos&&!p.inZip).length;
-  const notesOpen=!!text&&!((note.securedAt||0)>=(note.updated||0));
-  return {count:photos.length,open,notesOpen,notInPhotos:photos.filter(p=>!p.inPhotos).length,
-    unnamed:photos.filter(p=>!p.name).length,secured:!open&&!notesOpen,empty:!photos.length&&!text};
-}
-function stateBadge(st){
-  if(st.empty)return '<span class="badge grey">leer</span>';
-  return st.secured?`<span class="badge ok">${ICON.check.replace(/22/g,'14')}gesichert</span>`:'<span class="badge warn">nicht gesichert</span>';
-}
-function openText(st){const a=[];if(st.open)a.push(plural(st.open,'Foto','Fotos'));if(st.notesOpen)a.push('Notizen');return a.join(' und ');}
-
-/* =====================================================================
-   UI-Grundbausteine
-   ===================================================================== */
+/* ====================== UI-Bausteine ====================== */
 function openSheet(html,opts={}){
   const el=document.createElement('div');el.className='overlay';
-  el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;$('#modal').appendChild(el);
-  let closed=false;const close=()=>{if(closed)return;closed=true;el.remove();opts.onClose&&opts.onClose();};
+  el.innerHTML=`<div class="sheet">${html}</div>`;$('#modal').appendChild(el);
+  const close=()=>{el.remove();opts.onClose&&opts.onClose();};
   if(!opts.sticky)el.addEventListener('click',e=>{if(e.target===el)close();});
-  return {el,sheet:el.firstElementChild,close,get closed(){return closed;}};
+  return {el,sheet:el.firstElementChild,close};
 }
 function confirmSheet(msg,ok='Löschen',danger=true){return new Promise(res=>{
   let done=false;const fin=v=>{if(!done){done=true;res(v);}};
@@ -434,689 +413,649 @@ function confirmSheet(msg,ok='Löschen',danger=true){return new Promise(res=>{
   $('#cOk',s.sheet).onclick=()=>{fin(true);s.close();};$('#cNo',s.sheet).onclick=()=>s.close();});}
 function busySheet(text){
   const s=openSheet(`<p id="bT" style="margin-top:0">${esc(text)}</p><progress id="bP" max="1" value="0"></progress>`,{sticky:true});
-  return {set:(t,v)=>{if(t!=null)$('#bT',s.sheet).textContent=t;if(v!=null)$('#bP',s.sheet).value=v;},close:s.close};
+  return {set:(t,v)=>{$('#bT',s.sheet).textContent=t;if(v!=null)$('#bP',s.sheet).value=v;},close:s.close};
 }
-function promptSheet(title,value,opts={}){return new Promise(res=>{
+function setHeader({title,sub='',back=null,right='',titleBtn=false}){
+  const t=titleBtn?`<button class="t tbtn" id="hTitle" aria-label="Adresse ändern"><b>${esc(title)}</b><small>Adresse ändern</small></button>`:`<div class="t"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+  $('#hdr').innerHTML=`${back?`<a class="ibtn" href="${back}" aria-label="Zurück">${ICON.back}</a>`:''}${t}${right}`;
+}
+function promptSheet(title,value,ok='Speichern'){return new Promise(res=>{
   let done=false;const fin=v=>{if(!done){done=true;res(v);}};
-  const s=openSheet(`<h3>${esc(title)}</h3><input id="pV" value="${esc(value)}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${esc(opts.placeholder||'')}">${opts.extra||''}<div class="stack" style="margin-top:12px"><button class="btn primary" id="pOk">${esc(opts.ok||'Speichern')}</button>${opts.danger?`<button class="btn danger" id="pDel">${esc(opts.danger)}</button>`:''}<button class="btn" id="pNo">Abbrechen</button></div>`,{onClose:()=>fin(null)});
-  const inp=$('#pV',s.sheet);setTimeout(()=>{try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}catch{}},80);
-  const ok=()=>{fin({value:inp.value.trim(),sheet:s.sheet});s.close();};
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok();}});
-  $('#pOk',s.sheet).onclick=ok;$('#pNo',s.sheet).onclick=()=>s.close();
-  if(opts.danger)$('#pDel',s.sheet).onclick=()=>{fin({del:true});s.close();};});}
-function setHeader({title,sub='',back=null,right=''}){
-  $('#hdr').innerHTML=`${back?`<a class="ibtn" href="${back}" aria-label="Zurück">${ICON.back}</a>`:''}<div class="t"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>${right}`;
+  const s=openSheet(`<h3>${esc(title)}</h3><input id="pV" value="${esc(value||'')}" autocomplete="off" enterkeyhint="done"><div class="stack"><button class="btn primary" id="pOk">${esc(ok)}</button><button class="btn" id="pNo">Abbrechen</button></div>`,{onClose:()=>fin(null)});
+  const i=$('#pV',s.sheet);try{i.focus();}catch{}
+  const go=()=>{const v=i.value.trim();fin(v||null);s.close();};
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  $('#pOk',s.sheet).onclick=go;$('#pNo',s.sheet).onclick=()=>s.close();});}
+function setTabs(id,tab,np,nn){
+  const n=$('#tabs');n.hidden=false;
+  n.innerHTML=`<a href="#/job/${id}/photos" class="${tab==='photos'?'on':''}">Fotos (${np})</a><a href="#/job/${id}/notes" class="${tab==='notes'?'on':''}">Notizen${nn?' ✓':''}</a>`;
 }
-function canShareFiles(files){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files}));}catch{return false;}}
-function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},20000);}
-/* Bereitgestellte Dateien weitergeben: Teilen-Menü (Fotos, Dateien/iCloud, AirDrop …).
-   items: [{label, sub, files:[File], zipName?, onDone}] – jeder Knopf ist eine eigene Tipp-Geste (nötig für iOS). */
-function deliverSheet({title,text,items,hint}){
-  const s=openSheet(`<h3>${esc(title)}</h3>${text?`<p class="muted">${text}</p>`:''}<div class="stack" id="dItems"></div>${hint?`<p class="small muted" style="margin-top:12px">${hint}</p>`:''}<div class="stack" style="margin-top:12px"><button class="btn" id="dX">Schließen</button></div>`);
+function deliverSheet(blob,filename,title,onUsed,hint){
+  const file=new File([blob],filename,{type:blob.type||'application/octet-stream'});
+  const can=navigator.canShare&&navigator.canShare({files:[file]});
+  const s=openSheet(`<h3>${esc(title)}</h3><p class="muted" style="margin-top:0">${esc(filename)} · ${fmtSize(blob.size)}</p>${hint?`<p class="small">${hint}</p>`:''}<div class="stack">${can?'<button class="btn primary big" id="dShare">Teilen / In „Dateien“ sichern</button>':''}<button class="btn ${can?'':'primary'}" id="dDl">Herunterladen</button><button class="btn" id="dX">Schließen</button></div>`);
   $('#dX',s.sheet).onclick=s.close;
-  const box=$('#dItems',s.sheet);
-  items.forEach((it,k)=>{
-    const share=canShareFiles(it.files);
-    const row=document.createElement('div');row.className='dl';
-    row.innerHTML=`<button class="btn ${k===0?'primary':''} grow big" data-a="share">${ICON.upload} ${esc(it.label)}</button>${it.zipName&&share?'<button class="btn sm" data-a="zip">ZIP</button>':''}`;
-    box.appendChild(row);
-    if(it.sub){const d=document.createElement('div');d.className='small muted';d.style.margin='-2px 4px 6px';d.textContent=it.sub;box.appendChild(d);}
-    const mark=()=>{const b=$('[data-a=share]',row);b.classList.remove('primary');b.innerHTML=ICON.check+' '+esc(it.label);const nx=items[k+1]&&box.querySelectorAll('[data-a=share]')[k+1];if(nx)nx.classList.add('primary');};
-    const done=async()=>{mark();try{it.onDone&&await it.onDone();}catch(e){console.error(e);}};
-    $('[data-a=share]',row).onclick=async()=>{
-      if(share){try{await navigator.share({files:it.files});await done();}
-        catch(e){if(e&&e.name==='AbortError')return;console.error(e);toast('Teilen fehlgeschlagen ('+(e&&e.message||e)+') – ZIP wird heruntergeladen');await dlZip();}}
-      else await dlZip();
-    };
-    const dlZip=async()=>{try{
-      if(it.files.length===1){downloadBlob(it.files[0],it.files[0].name);}
-      else{const z=await buildZip(it.files.map(f=>({name:f.name,data:f})));downloadBlob(z,it.zipName||'Export.zip');}
-      await done();}catch(e){toast('Herunterladen fehlgeschlagen: '+e.message);}};
-    const zb=$('[data-a=zip]',row);
-    if(zb)zb.onclick=async()=>{try{const z=await buildZip(it.files.map(f=>({name:f.name,data:f})));const zf=new File([z],it.zipName,{type:'application/zip'});
-      if(canShareFiles([zf])){try{await navigator.share({files:[zf]});await done();}catch(e){if(e.name!=='AbortError')downloadBlob(zf,zf.name);}}else{downloadBlob(zf,zf.name);await done();}}catch(e){toast('ZIP fehlgeschlagen: '+e.message);}};
-  });
-  return s;
+  if(can)$('#dShare',s.sheet).onclick=async()=>{try{await navigator.share({files:[file],title:filename});onUsed&&onUsed();s.close();}catch(e){if(e.name!=='AbortError')toast('Teilen nicht möglich – bitte „Herunterladen“ nutzen');}};
+  $('#dDl',s.sheet).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},5000);onUsed&&onUsed();};
 }
 
-/* =====================================================================
-   Router
-   ===================================================================== */
-let curJob=null,sortMode=false,updateReady=false;
-const thumbUrls=new Map();
-function freeThumbs(){thumbUrls.forEach(u=>URL.revokeObjectURL(u));thumbUrls.clear();}
-async function render(){
-  await flushNote();
-  closeOverlays();
-  const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
-  const m=$('#main');m.className='';$('#bar').hidden=true;
+/* ====================== Router ====================== */
+let renderChain=Promise.resolve(),pendingNoteSave=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pendingNoteSave)pendingNoteSave();});
+window.addEventListener('pagehide',()=>{if(pendingNoteSave)pendingNoteSave();});
+function render(keep){renderChain=renderChain.then(()=>doRender(keep)).catch(()=>{});return renderChain;}
+async function doRender(keep){
+  if(pendingNoteSave){const f=pendingNoteSave;pendingNoteSave=null;try{await f();}catch{}}
+  const m=$('#main'),sc=keep?m.scrollTop:0;
+  freeUrls();
+  const parts=(location.hash.slice(1)||'/').split('/').filter(Boolean);
   try{
-    if(parts[0]==='a'&&parts[1])await viewJob(decodeURIComponent(parts[1]));
-    else{curJob=null;noteJob=null;sortMode=false;freeThumbs();
-      if(parts[0]==='einstellungen')await viewSettings();
-      else if(parts[0]==='bausteine')await viewLabels();
-      else await viewHome();}
-  }catch(e){console.error(e);m.innerHTML=`<div class="pad"><div class="card"><h3>Fehler</h3><p>${esc(e.message||e)}</p><a class="btn" href="#/">Zur Startseite</a></div></div>`;}
+    if(!parts.length)await viewHome();
+    else if(parts[0]==='job')await viewJob(parts[1],parts[2]||'photos');
+    else if(parts[0]==='settings')await viewSettings();
+    else if(parts[0]==='archive')await viewArchive();
+    else location.hash='#/';
+  }catch(e){console.error(e);m.innerHTML=`<div class="pad">Fehler: ${esc(e.message)}</div>`;}
+  m.scrollTop=sc;
 }
-window.addEventListener('hashchange',()=>{sortMode=false;render();});
-function closeOverlays(){const c=$('#capScr');if(c&&c._close)c._close(true);$('#modal').innerHTML='';}
+window.addEventListener('hashchange',()=>render());
 
-/* =====================================================================
-   Startseite
-   ===================================================================== */
+/* ====================== Startseite & Archiv ====================== */
+function hideJobChrome(){$('#tabs').hidden=true;$('#actbar').hidden=true;}
+async function jobListData(){
+  const jobs=(await dbAll('jobs')).sort((a,b)=>b.updated-a.updated);
+  const c=await Promise.all(jobs.map(async j=>({p:await rq(st('photos').index('jobId').count(j.id)),n:await rq(st('notes').index('jobId').count(j.id))})));
+  return jobs.map((j,i)=>({j,p:c[i].p,n:c[i].n}));
+}
+function jobCard(x,i){
+  const {j,p,n}=x,s=saveState(j);
+  const stt=!(p+n)?'':(s==='ok'?'<span class="okTxt">✓ gesichert</span>':`<span class="warnTxt">⚠ ${s==='never'?'nicht gesichert':'Änderungen nicht gesichert'}</span>`);
+  return `<div class="swipe" data-i="${i}"><button class="del" aria-label="Auftrag löschen"><span>Löschen</span></button><a class="card" draggable="false" href="#/job/${j.id}/photos"><div class="ttl">${esc(j.title)}</div><div class="muted small" style="margin-top:4px">${fmtDate(j.created)} · ${p} Foto${p===1?'':'s'}${n?' · Notiz':''}</div>${stt?`<div class="st">${stt}</div>`:''}</a></div>`;
+}
+function askDeleteJob(x){
+  const {j,p,n}=x,unsafe=p+n>0&&saveState(j)!=='ok';
+  return confirmSheet(unsafe?`ACHTUNG: „${j.title}“ ist NICHT gesichert. Fotos und Notizen gehen beim Löschen unwiderruflich verloren. Trotzdem löschen?`:`Auftrag „${j.title}“ mit allen Fotos und Notizen löschen?`,unsafe?'Ungesichert löschen':'Löschen');
+}
 async function viewHome(){
-  setHeader({title:'TEST – Besichtigungen',right:`<a class="ibtn" href="#/einstellungen" aria-label="Einstellungen">${ICON.gear}</a>`});
-  const [jobs,photos,notes,lastBackup,hideInst,v1]=await Promise.all([dbAll('jobs'),dbAll('photos'),dbAll('notes'),getMeta('lastBackup',0),getMeta('hideInstall',false),v1Available()]);
-  const pj={},nj={};photos.forEach(p=>(pj[p.jobId]=pj[p.jobId]||[]).push(p));notes.forEach(n=>nj[n.jobId]=n);
-  const withSt=jobs.map(j=>({j,st:jobState(pj[j.id]||[],nj[j.id])}));
-  const active=withSt.filter(x=>!x.j.archived).sort((a,b)=>b.j.updated-a.j.updated);
-  const archived=withSt.filter(x=>x.j.archived).sort((a,b)=>b.j.archived-a.j.archived);
-  const unsec=withSt.filter(x=>!x.st.secured);
+  hideJobChrome();
+  setHeader({title:'Besichtigungen',right:`<a class="ibtn" href="#/settings" aria-label="Einstellungen">${ICON.sliders}</a>`});
+  const all=await jobListData(),list=all.filter(x=>!x.j.archived),arch=all.length-list.length;
+  const totalPhotos=all.reduce((t,x)=>t+x.p,0),last=await getMeta('lastBackup',0);
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  const hideInstall=await getMeta('hideInstall',false);
   let top='';
-  if(updateReady)top+=`<button class="banner info" id="bUpd">${ICON.info}<span><b>Neue Version geladen.</b> Tippen, um sie zu starten.</span></button>`;
-  if(failed.length)top+=`<button class="banner" id="bFail">${ICON.warn}<span><b>${plural(failed.length,'Foto wurde','Fotos wurden')} nicht gespeichert.</b> Jetzt sichern – App nicht schließen.</span></button>`;
-  if(unsec.length)top+=`<div class="banner">${ICON.warn}<span><b>${plural(unsec.length,'Auftrag','Aufträge')} nicht gesichert:</b> ${unsec.map(x=>esc(x.j.address)).join(', ')}. Im Auftrag unten auf „Abschluss“ tippen.</span></div>`;
-  if(photos.length&&now()-lastBackup>30*864e5)top+=`<a class="banner" href="#/einstellungen">${ICON.cloud}<span><b>Gesamtbackup fällig</b> (${lastBackup?'zuletzt '+fmtDate(lastBackup):'noch keins'}). Tippen, um es in iCloud Drive zu sichern.</span></a>`;
-  if(v1)top+=`<button class="banner info" id="bV1">${ICON.info}<span><b>Daten aus Version 1 gefunden.</b> Tippen, um Aufträge, Fotos und Notizen zu übernehmen.</span></button>`;
-  if(!isStandalone()&&!hideInst)top+=`<div class="banner info">${ICON.info}<span><b>Als App installieren:</b> in Safari Teilen → „Zum Home-Bildschirm“. Nur dort öffnen, dann bleiben die Daten dauerhaft erhalten. <u id="bInstX">Ausblenden</u></span></div>`;
-  const card=x=>`<a class="card job-c" href="#/a/${encodeURIComponent(x.j.id)}"><div class="a">${esc(x.j.address)}</div><div class="m"><span>${fmtDate(x.j.created)} · ${plural(x.st.count,'Foto','Fotos')}</span>${stateBadge(x.st)}</div></a>`;
-  $('#main').innerHTML=`<div class="pad wide">
-    <form class="newjob" id="fNew" autocomplete="off" style="margin-bottom:12px"><input id="nAddr" type="text" placeholder="Adresse für neuen Auftrag" enterkeyhint="go" autocapitalize="words" aria-label="Adresse für neuen Auftrag"><button class="btn primary" type="submit">Anlegen</button></form>
-    ${top}
-    <h2>Aktive Aufträge</h2>
-    ${active.length?`<div class="jobs">${active.map(card).join('')}</div>`:'<div class="empty">Noch kein aktiver Auftrag.<br>Adresse oben eintragen und „Anlegen“ tippen.</div>'}
-    ${archived.length?`<details id="arch"><summary><h2>Archiv (${archived.length}) ›</h2></summary><div class="jobs">${archived.map(card).join('')}</div></details>`:''}
-  </div>`;
-  $('#fNew').onsubmit=async e=>{e.preventDefault();const a=$('#nAddr').value.trim();if(!a){$('#nAddr').focus();toast('Bitte Adresse eintragen');return;}
-    const t=now(),j={id:uid(),address:a,created:t,updated:t,archived:0};await dbPut('jobs',j);location.hash='#/a/'+encodeURIComponent(j.id);};
-  const bi=$('#bInstX');if(bi)bi.onclick=async()=>{await setMeta('hideInstall',true);render();};
-  const bu=$('#bUpd');if(bu)bu.onclick=()=>location.reload();
-  const bf=$('#bFail');if(bf)bf.onclick=showFailed;
-  const bv=$('#bV1');if(bv)bv.onclick=importV1;
+  const unsaved=all.filter(x=>x.p+x.n>0&&saveState(x.j)!=='ok');
+  if(unsaved.length)top+=`<a class="banner" href="#/job/${unsaved[0].j.id}/photos" style="text-decoration:none">⚠ <b>${unsaved.length} Auftrag${unsaved.length>1?'e sind':' ist'} noch nicht gesichert.</b> Im Auftrag oben rechts „Abschließen“ tippen.</a>`;
+  try{const est=await navigator.storage.estimate();if(est.quota&&est.usage/est.quota>0.8)top+=`<a class="banner" href="#/settings" style="text-decoration:none;color:inherit">⚠ <b>Speicher fast voll</b> (${fmtSize(est.usage)} von ${fmtSize(est.quota)}). Gesicherte Aufträge archivieren und löschen.</a>`;}catch{}
+  if(!standalone&&!hideInstall)top+=`<div class="banner" id="bInst"><b>Als App installieren:</b> In Safari auf Teilen-Symbol tippen → „Zum Home-Bildschirm“. Danach nur noch dort öffnen – so bleibt der Speicher dauerhaft erhalten. <u>Ausblenden</u></div>`;
+  if(totalPhotos&&Date.now()-last>30*864e5)top+=`<a class="banner" href="#/settings" style="text-decoration:none;color:inherit">${last?'Letztes Gesamtbackup: '+fmtDate(last):'Noch kein Gesamtbackup erstellt.'} – bitte in den Einstellungen sichern.</a>`;
+  $('#main').innerHTML=`<div class="pad">${top}${list.length?`<div class="jobs">${list.map(jobCard).join('')}</div>`:`<div class="empty">Kein laufender Auftrag.<br>Tippe auf „+ Neuer Auftrag“ und gib die Adresse ein.</div>`}${arch?`<a class="archLink" href="#/archive">Archiv (${arch}) ›</a>`:''}</div><button class="btn primary big fab" id="bNew">+ Neuer Auftrag</button>`;
+  $('#bNew').onclick=()=>jobSheet(null);
+  wireSwipe($('#main'),i=>askDeleteJob(list[i]),i=>deleteJob(list[i].j.id));
+  const bi=$('#bInst');if(bi)bi.onclick=async()=>{await setMeta('hideInstall',true);render();};
 }
-
-/* =====================================================================
-   Auftrag
-   ===================================================================== */
-let noteJob=null,noteTimer=null,noteDirty=false;
-/* Sofort-Kopie der Notiz bei jedem Tastendruck (synchron), falls die App vor dem
-   Speichern in der Datenbank geschlossen wird. Wird beim nächsten Öffnen übernommen. */
-const draftKey=id=>'besi-test-notiz-'+id;
-function draftSave(id,t){try{localStorage.setItem(draftKey(id),JSON.stringify({t,u:now()}));}catch{}}
-function draftGet(id){try{const v=localStorage.getItem(draftKey(id));return v?JSON.parse(v):null;}catch{return null;}}
-function draftClear(id,t){try{const d=draftGet(id);if(d&&d.t===t)localStorage.removeItem(draftKey(id));}catch{}}
-async function viewJob(id){
-  const job=await dbGet('jobs',id);if(!job){location.replace('#/');return;}
-  if(!curJob||curJob.id!==id){freeThumbs();sortMode=false;}
-  curJob=job;noteJob=id;
-  setMeta('lastJob',{id,at:now()}).catch(()=>{});
-  noteDirty=false;
-  let note=await dbGet('notes',id);
-  const draft=draftGet(id);
-  if(draft&&draft.t!==(note&&note.text||'')&&draft.u>(note&&note.updated||0)){note={...(note||{jobId:id,securedAt:0}),text:draft.t};noteDirty=true;}
-  setHeader({title:job.address,sub:'angelegt '+fmtDate(job.created)+(job.archived?' · archiviert':''),back:'#/',right:`<button class="ibtn" id="hMore" aria-label="Auftrag-Menü">${ICON.more}</button>`});
-  $('#hMore').onclick=()=>jobMenu();
-  const m=$('#main');m.className='split';
-  m.innerHTML=`<div class="job"><div id="jStatus"></div>
-    <section id="jNotes" class="card notes"><div class="nhead"><b>Notizen</b><span id="nState" class="muted small"></span></div><textarea id="noteTa" placeholder="Notizen zum Termin … (speichert automatisch)" aria-label="Notizen zum Auftrag" autocapitalize="sentences">${esc(note&&note.text||'')}</textarea></section>
-    <section id="jPhotos"></section></div>`;
-  const ta=$('#noteTa');
-  const grow=()=>{if(matchMedia('(min-width:700px)').matches){ta.style.height='';return;}ta.style.height='auto';ta.style.height=Math.max(92,ta.scrollHeight+2)+'px';};
-  ta.addEventListener('input',()=>{grow();noteDirty=true;draftSave(id,ta.value);$('#nState').textContent='…';clearTimeout(noteTimer);noteTimer=setTimeout(flushNote,400);});
-  ta.addEventListener('blur',flushNote);grow();if(noteDirty)flushNote();
-  const bar=$('#bar');bar.hidden=false;
-  bar.innerHTML=`<label for="inLib" class="btn big" aria-label="Fotos aus der Mediathek übernehmen">${ICON.img}</label><label for="inCam" class="btn primary big grow" id="bCam">${ICON.cam} Foto aufnehmen</label><button class="btn big" id="bDone">Abschluss</button>`;
-  $('#bDone').onclick=()=>closingSheet();
-  await refreshJob();
+async function viewArchive(){
+  hideJobChrome();setHeader({title:'Archiv',back:'#/'});
+  const list=(await jobListData()).filter(x=>x.j.archived).sort((a,b)=>(b.j.archivedAt||0)-(a.j.archivedAt||0));
+  $('#main').innerHTML=`<div class="pad"><p class="muted small" style="margin-top:0">Abgeschlossene Aufträge. Zum Löschen nach links wischen. Zurückholen im Auftrag über „Archiviert“.</p>${list.length?`<div class="jobs">${list.map(jobCard).join('')}</div>`:'<div class="empty">Das Archiv ist leer.</div>'}</div>`;
+  wireSwipe($('#main'),i=>askDeleteJob(list[i]),i=>deleteJob(list[i].j.id));
 }
-async function flushNote(){
-  clearTimeout(noteTimer);
-  const ta=$('#noteTa');if(!noteDirty||!noteJob||!ta)return;
-  const id=noteJob,text=ta.value;noteDirty=false;
-  try{
-    await tx(['notes','jobs'],'readwrite',o=>{const r=o.notes.get(id);r.onsuccess=()=>{const n=r.result||{jobId:id,securedAt:0};n.text=text;n.updated=now();o.notes.put(n);};
-      const j=o.jobs.get(id);j.onsuccess=()=>{if(j.result){j.result.updated=now();o.jobs.put(j.result);}};});
-    draftClear(id,text);
-    const st=$('#nState');if(st&&noteJob===id)st.textContent='gespeichert';
-    if(noteJob===id)refreshJobSoon();
-  }catch(e){console.error(e);noteDirty=true;const st=$('#nState');if(st)st.innerHTML='<b style="color:var(--danger)">nicht gespeichert!</b>';toast('Notiz konnte nicht gespeichert werden: '+e.message);}
-}
-let refreshT=null;
-function refreshJobSoon(){clearTimeout(refreshT);refreshT=setTimeout(()=>{refreshJob().catch(e=>console.error(e));},60);}
-async function refreshJob(){
-  if(!curJob||!$('#jPhotos'))return;
-  const id=curJob.id;
-  const [photos,note]=await Promise.all([photosOf(id),dbGet('notes',id)]);
-  if(!curJob||curJob.id!==id)return;
-  renderStatus(photos,note);
-  if(!sortMode||!$('#sList'))await renderPhotos(photos);
-}
-function renderStatus(photos,note){
-  const st=jobState(photos,note),el=$('#jStatus');if(!el)return;
-  const myFailed=failed.filter(f=>f.jobId===curJob.id).length;
-  let h='';
-  if(myFailed)h+=`<button class="banner" id="sFail">${ICON.warn}<span><b>${plural(myFailed,'Foto wurde','Fotos wurden')} nicht gespeichert.</b> Tippen zum Sichern.</span></button>`;
-  if(!st.secured&&!st.empty)h+=`<button class="banner" id="sSec">${ICON.warn}<span><b>Nicht gesichert:</b> ${openText(st)}. Am Ende des Termins „Abschluss“ → ${st.open?'„In Apple Fotos sichern“'+(st.notesOpen?' und „Auftrags-ZIP“':''):'„Auftrags-ZIP“'}.</span></button>`;
-  else if(st.count)h+=`<div class="banner ok" style="cursor:default">${ICON.shield}<span><b>Gesichert.</b> ${st.notInPhotos?plural(st.notInPhotos,'Foto','Fotos')+' nur im Auftrags-ZIP, nicht in Apple Fotos.':'Alle Fotos liegen zusätzlich in Apple Fotos.'}</span></div>`;
-  if(st.unnamed)h+=`<button class="banner info" id="sUn">${ICON.info}<span>${plural(st.unnamed,'Foto','Fotos')} ohne Bezeichnung – tippen zum Benennen.</span></button>`;
-  el.innerHTML=h;
-  const f=$('#sFail',el);if(f)f.onclick=showFailed;
-  const s=$('#sSec',el);if(s)s.onclick=()=>closingSheet();
-  const u=$('#sUn',el);if(u)u.onclick=()=>{const p=photos.find(x=>!x.name);if(p)openViewer(p.id,true);};
-}
-async function thumbUrl(id){
-  if(thumbUrls.has(id))return thumbUrls.get(id);
-  const t=await dbGet('thumbs',id);const b=t&&asBuf(t.buf);
-  if(!b){queueThumb(id);return null;}
-  const u=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));thumbUrls.set(id,u);return u;
-}
-function setTileThumb(id,buf){
-  const tile=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(!tile)return;
-  if(!thumbUrls.has(id))thumbUrls.set(id,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})));
-  const u=thumbUrls.get(id);
-  const img=tile.querySelector('img');if(img){img.src=u;return;}
-  const ph=tile.querySelector('.spin,.noimg');if(ph){const i=document.createElement('img');i.alt='';i.src=u;ph.replaceWith(i);}
-}
-async function renderPhotos(photos){
-  const box=$('#jPhotos');if(!box)return;
-  const urls=await Promise.all(photos.map(p=>thumbUrl(p.id)));
-  if(!sortMode){
-    box.innerHTML=`<div class="phead"><b>Fotos <span class="muted">(${photos.length})</span></b>${photos.length>1?'<button class="btn sm" id="bSort">Sortieren</button>':''}</div>`+
-      (photos.length?`<div class="grid">${photos.map((p,i)=>`<button class="tile ${p.name?'':'un'}" data-id="${esc(p.id)}" aria-label="Foto ${i+1} ${esc(p.name||'ohne Bezeichnung')}">${urls[i]?`<img src="${urls[i]}" alt="">`:'<span class="spin">…</span>'}<span class="idx">${i+1}</span><span class="cap">${p.name?esc(p.name):'ohne Bezeichnung'}</span></button>`).join('')}</div>`
-      :`<div class="empty">Noch keine Fotos.<br>Unten auf „Foto aufnehmen“ tippen.</div>`);
-    const bs=$('#bSort',box);if(bs)bs.onclick=()=>{sortMode=true;renderPhotos(photos);};
-    $$('.tile',box).forEach(t=>t.onclick=()=>openViewer(t.dataset.id,false));
-    return;
+function wireGridDrag(grid,onDrop){
+  let timer=null,drag=null,sx=0,sy=0,suppress=false,mouseDown=false;
+  const tiles=()=>[...grid.querySelectorAll('.tile')];
+  const main=$('#main');
+  function start(tile,x,y){
+    const r=tile.getBoundingClientRect(),gh=tile.cloneNode(true);
+    gh.classList.add('ghost');Object.assign(gh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    document.body.appendChild(gh);tile.classList.add('ph');suppress=true;
+    drag={tile,gh,dx:x-r.left,dy:y-r.top};
   }
-  box.innerHTML=`<div class="phead"><b>Sortieren</b><button class="btn sm primary" id="oDone">Fertig</button></div>
-    <div class="row" style="margin-bottom:8px"><button class="btn sm grow" id="oTime">Nach Zeit</button><button class="btn sm grow" id="oName">Nach Name A–Z</button></div>
-    <div class="muted small" style="margin:0 2px 8px">Am Griff ziehen oder Pfeile tippen. Wird sofort gespeichert.</div>
-    <div class="list" id="sList">${photos.map((p,i)=>`<div class="item" data-id="${esc(p.id)}">${urls[i]?`<img src="${urls[i]}" alt="">`:'<span class="noimg"></span>'}<div class="nm"><b>${i+1}</b>${p.name?esc(p.name):'<i>ohne Bezeichnung</i>'}</div><div class="ctl"><button data-up aria-label="Nach oben">▲</button><button data-dn aria-label="Nach unten">▼</button><div class="handle" aria-label="Ziehen">${ICON.grip}</div></div></div>`).join('')}</div>`;
-  const list=$('#sList',box);
-  const persist=async()=>{const ids=$$('.item',list).map(r=>r.dataset.id);$$('.nm b',list).forEach((b,i)=>b.textContent=i+1);try{await saveOrder(ids);await touchJob(curJob.id);}catch(e){toast('Reihenfolge nicht gespeichert: '+e.message);}};
-  $('#oDone',box).onclick=()=>{sortMode=false;refreshJob();};
-  $('#oTime',box).onclick=async()=>{await saveOrder([...photos].sort((a,b)=>a.created-b.created).map(p=>p.id));renderPhotos(await photosOf(curJob.id));};
-  $('#oName',box).onclick=async()=>{await saveOrder([...photos].sort((a,b)=>{if(!a.name!==!b.name)return a.name?-1:1;return a.name.localeCompare(b.name,'de',{numeric:true,sensitivity:'base'})||a.created-b.created;}).map(p=>p.id));renderPhotos(await photosOf(curJob.id));};
-  enableDrag(list,'.item',persist);
-  list.addEventListener('click',e=>{const row=e.target.closest('.item');if(!row)return;
-    if(e.target.closest('[data-up]')&&row.previousElementSibling){list.insertBefore(row,row.previousElementSibling);persist();}
-    else if(e.target.closest('[data-dn]')&&row.nextElementSibling){list.insertBefore(row.nextElementSibling,row);persist();}});
+  function move(x,y){
+    drag.gh.style.left=(x-drag.dx)+'px';drag.gh.style.top=(y-drag.dy)+'px';
+    const el=document.elementFromPoint(x,y),t=el&&el.closest?el.closest('.tile'):null;
+    if(t&&t!==drag.tile&&grid.contains(t)){const ts=tiles(),a=ts.indexOf(drag.tile),b=ts.indexOf(t);grid.insertBefore(drag.tile,a<b?t.nextSibling:t);tiles().forEach((x,i)=>{const s=$('.idx',x);if(s)s.textContent=i+1;});}
+    const mb=main.getBoundingClientRect();if(y<mb.top+70)main.scrollTop-=14;else if(y>mb.bottom-70)main.scrollTop+=14;
+  }
+  async function end(){
+    clearTimeout(timer);timer=null;mouseDown=false;if(!drag)return;
+    const d=drag;drag=null;d.gh.remove();d.tile.classList.remove('ph');
+    setTimeout(()=>{suppress=false;},80);
+    await onDrop(tiles().map(t=>t.dataset.id));
+  }
+  const arm=(e,x,y)=>{const t=e.target.closest('.tile');if(!t)return false;sx=x;sy=y;clearTimeout(timer);timer=setTimeout(()=>{timer=null;start(t,sx,sy);},350);return true;};
+  const far=(x,y)=>Math.abs(x-sx)>10||Math.abs(y-sy)>10;
+  // Finger
+  grid.addEventListener('touchstart',e=>{if(e.touches.length!==1){clearTimeout(timer);timer=null;return;}const p=e.touches[0];arm(e,p.clientX,p.clientY);},{passive:true});
+  grid.addEventListener('touchmove',e=>{const p=e.touches[0];if(drag){e.preventDefault();move(p.clientX,p.clientY);}else if(timer&&far(p.clientX,p.clientY)){clearTimeout(timer);timer=null;}},{passive:false});
+  grid.addEventListener('touchend',end);grid.addEventListener('touchcancel',end);
+  grid.addEventListener('contextmenu',e=>e.preventDefault());
+  // Maus (Mac/PC)
+  grid.addEventListener('mousedown',e=>{if(e.button===0&&arm(e,e.clientX,e.clientY))mouseDown=true;});
+  window.addEventListener('mousemove',e=>{if(!mouseDown)return;if(drag)move(e.clientX,e.clientY);else if(timer&&far(e.clientX,e.clientY)){clearTimeout(timer);timer=null;}});
+  window.addEventListener('mouseup',()=>{if(mouseDown)end();});
+  grid.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();}},true);
 }
-/* Ziehen am Griff (Zeigerereignisse, funktioniert mit Finger und Maus) */
-function enableDrag(list,sel,onDrop){
-  const scroller=list.closest('#jPhotos')&&getComputedStyle($('#jPhotos')).overflowY==='auto'?$('#jPhotos'):$('#main');
-  list.addEventListener('pointerdown',e=>{
-    const h=e.target.closest('.handle');if(!h)return;
-    const row=h.closest(sel);e.preventDefault();try{list.setPointerCapture(e.pointerId);}catch{}row.classList.add('drag');
-    let raf=0,lastY=e.clientY;
-    const tick=()=>{const mb=scroller.getBoundingClientRect();if(lastY<mb.top+60)scroller.scrollTop-=12;else if(lastY>mb.bottom-60)scroller.scrollTop+=12;place();raf=requestAnimationFrame(tick);};
-    const place=()=>{let placed=false;for(const r of $$(sel,list)){if(r===row)continue;const b=r.getBoundingClientRect();if(lastY<b.top+b.height/2){if(r.previousElementSibling!==row)list.insertBefore(row,r);placed=true;break;}}if(!placed&&list.lastElementChild!==row)list.appendChild(row);};
-    const move=ev=>{lastY=ev.clientY;};
-    const up=()=>{cancelAnimationFrame(raf);row.classList.remove('drag');list.removeEventListener('pointermove',move);list.removeEventListener('pointerup',up);list.removeEventListener('pointercancel',up);onDrop();};
-    list.addEventListener('pointermove',move);list.addEventListener('pointerup',up);list.addEventListener('pointercancel',up);raf=requestAnimationFrame(tick);
+function wireSwipe(root,ask,doDelete){
+  const W=96;let open=null;
+  const setX=(sw,x,anim)=>{const c=$('.card',sw);c.classList.toggle('mv',!anim);c.style.transform=x?`translateX(${x}px)`:'';};
+  const close=sw=>{sw.classList.remove('open','arm');setX(sw,0,true);if(open===sw)open=null;setTimeout(()=>{if(!sw.classList.contains('open')&&!$('.card',sw).classList.contains('mv'))sw.classList.remove('act');},420);};
+  const remove=async sw=>{
+    if(open===sw)open=null;
+    if(!await ask(+sw.dataset.i)){close(sw);return;}
+    sw.classList.add('act','gone');sw.style.height=sw.offsetHeight+'px';
+    setX(sw,-sw.offsetWidth-24,true);await sleep(260);
+    sw.style.height='0px';sw.style.marginTop='-10px';sw.style.opacity='0';await sleep(280);
+    await doDelete(+sw.dataset.i);toast('Auftrag gelöscht');render(true);
+  };
+  root.querySelectorAll('.swipe').forEach(sw=>{
+    const card=$('.card',sw);let sx=0,sy=0,dx=0,down=false,lock=null,base=0,lx=0,lt=0,v=0;
+    card.addEventListener('pointerdown',e=>{down=true;sx=lx=e.clientX;sy=e.clientY;lt=e.timeStamp;dx=0;v=0;lock=null;base=sw.classList.contains('open')?-W:0;});
+    card.addEventListener('pointermove',e=>{
+      if(!down)return;const mx=e.clientX-sx,my=e.clientY-sy;
+      if(lock===null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';
+      if(lock!=='x')return;
+      if(open&&open!==sw)close(open);
+      const dt=Math.max(1,e.timeStamp-lt);v=0.7*v+0.3*((e.clientX-lx)/dt);lx=e.clientX;lt=e.timeStamp;
+      dx=mx;sw.classList.add('act');
+      let x=base+dx;if(x>0)x*=0.2;
+      setX(sw,x,false);sw.classList.toggle('arm',x<-sw.offsetWidth*0.6);
+    });
+    const end=()=>{
+      if(!down)return;down=false;
+      if(lock!=='x')return;
+      const x=base+dx;
+      if(x<-sw.offsetWidth*0.6){remove(sw);return;}
+      sw.classList.remove('arm');
+      if(x<-W/2||(v<-0.5&&x<-20)){sw.classList.add('open');setX(sw,-W,true);open=sw;}else close(sw);
+    };
+    card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+    card.addEventListener('click',e=>{if(lock==='x'){e.preventDefault();return;}if(sw.classList.contains('open')){e.preventDefault();close(sw);}});
+    $('.del',sw).onclick=()=>remove(sw);
   });
 }
-function jobMenu(){
-  const job=curJob;if(!job)return;
-  const s=openSheet(`<h3>${esc(job.address)}</h3><div class="stack">
-    <button class="btn" id="mAddr">Adresse ändern</button>
-    <button class="btn" id="mCopy">Notizen kopieren</button>
-    <button class="btn" id="mArch">${job.archived?'Wieder aktivieren':'Archivieren (nach LORA-Upload)'}</button>
-    <button class="btn danger" id="mDel">Auftrag löschen</button>
-    <button class="btn" id="mX">Schließen</button></div>`);
-  const g=id=>$(id,s.sheet);g('#mX').onclick=s.close;
-  g('#mAddr').onclick=async()=>{s.close();const r=await promptSheet('Adresse ändern',job.address);if(r&&r.value){await patch('jobs',job.id,{address:r.value,updated:now()});render();}};
-  g('#mCopy').onclick=async()=>{const t=($('#noteTa')||{}).value||'';try{await navigator.clipboard.writeText(t);toast('Notizen kopiert');}catch{toast('Kopieren nicht möglich');}s.close();};
-  g('#mArch').onclick=async()=>{s.close();await setArchived(job,!job.archived);};
-  g('#mDel').onclick=async()=>{s.close();await deleteJobFlow(job);};
-}
-async function setArchived(job,on){await flushNote();await patch('jobs',job.id,{archived:on?now():0});toast(on?'Auftrag archiviert':'Auftrag wieder aktiv');if(on)location.hash='#/';else render();}
-async function deleteJobFlow(job){
-  await flushNote();
-  const [photos,note]=await Promise.all([photosOf(job.id),dbGet('notes',job.id)]);const st=jobState(photos,note);
-  if(!st.secured&&!st.empty){openSheet(`<h3>Noch nicht löschbar</h3><p>Der Auftrag ist nicht gesichert (${esc(openText(st))}). Erst über „Abschluss“ in Fotos oder als Auftrags-ZIP sichern, dann lässt er sich löschen.</p><div class="stack"><button class="btn" onclick="this.closest('.overlay').remove()">Verstanden</button></div>`);return;}
-  if(!await confirmSheet(`„${job.address}“ mit ${plural(photos.length,'Foto','Fotos')} und Notizen endgültig aus der App löschen? Die Sicherungen in Fotos und iCloud bleiben erhalten.`,'Endgültig löschen'))return;
-  await tx(['jobs','photos','images','thumbs','notes'],'readwrite',o=>{o.jobs.delete(job.id);o.notes.delete(job.id);photos.forEach(p=>{o.photos.delete(p.id);o.images.delete(p.id);o.thumbs.delete(p.id);});});
-  toast('Auftrag gelöscht');location.hash='#/';
+function jobSheet(job){
+  const isNew=!job;job=job||{title:'',address:'',ref:''};
+  const s=openSheet(`<h3>${isNew?'Neuer Auftrag':'Adresse ändern'}</h3>
+    <label class="f">Adresse<input id="jT" value="${esc(job.title)}" placeholder="z. B. Musterstraße 12, 45127 Essen" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+    <div class="stack"><button class="btn primary big" id="jS">Speichern</button>${isNew?'':'<button class="btn danger" id="jD">Auftrag löschen</button>'}<button class="btn" id="jC">Abbrechen</button></div>`);
+  const g=id=>$(id,s.sheet);
+  try{g('#jT').focus();}catch{}
+  g('#jT').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();g('#jS').click();}});
+  g('#jC').onclick=s.close;
+  let busy=false;
+  g('#jS').onclick=async()=>{
+    if(busy)return;busy=true;
+    const title=g('#jT').value.trim()||('Auftrag '+fmtDate(Date.now()));
+    const now=Date.now();
+    if(isNew){const j={id:uid(),title,address:'',ref:'',created:now,updated:now};await dbPut('jobs',j);s.close();location.hash=`#/job/${j.id}/photos`;}
+    else{const cur=(await dbGet('jobs',job.id))||job;Object.assign(cur,{title,updated:now});await dbPut('jobs',cur);s.close();render(true);}
+  };
+  if(!isNew)g('#jD').onclick=async()=>{if(await confirmSheet(`Auftrag „${job.title}“ mit allen Fotos und Notizen löschen?`)){await deleteJob(job.id);s.close();toast('Auftrag gelöscht');location.hash=job.archived?'#/archive':'#/';}};
 }
 
-/* =====================================================================
-   Aufnahme: iOS-Kamera (mit „Wiederholen“/„Foto verwenden“) → Foto wird
-   SOFORT gespeichert und geprüft → Benennen → „Speichern“ öffnet die
-   Kamera wieder. Speichern blockiert nie die nächste Aufnahme.
-   ===================================================================== */
-const failed=[];
-function captureFile(file,jobId,created){
-  const c={id:uid(),jobId,file,created:created||now(),state:'saving',name:null,discard:false,listeners:[]};
-  c.done=(async()=>{
-    try{
-      const buf=await file.arrayBuffer();if(!buf.byteLength)throw new Error('Leere Datei von der Kamera');
-      await storeVerified({id:c.id,jobId,buf,type:file.type||'image/jpeg',created:c.created,name:c.name||''});
-      c.state='ok';
-      if(c.discard){await deletePhoto(c.id);}
-      else{if(c.name)await patch('photos',c.id,{name:c.name});queueThumb(c.id,file);}
-    }catch(e){console.error('Speichern fehlgeschlagen',e);c.state='error';c.error=e;if(!c.discard){failed.push(c);toast('Foto NICHT gespeichert: '+e.message,5000);}}
-    finally{c.listeners.forEach(f=>{try{f();}catch{}});if(curJob&&curJob.id===jobId)refreshJobSoon();}
-  })();
-  return c;
-}
-function setCaptureName(c,name){c.name=name;if(c.state==='ok')patch('photos',c.id,{name}).catch(e=>toast('Bezeichnung nicht gespeichert: '+e.message));}
-function discardCapture(c){c.discard=true;if(c.state==='ok')deletePhoto(c.id).then(refreshJobSoon);const i=failed.indexOf(c);if(i>=0)failed.splice(i,1);}
-const openCamera=()=>{const i=$('#inCam');i.value='';i.click();};
-
-$('#inCam').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!curJob)return;captureScreen(captureFile(f,curJob.id));});
-$('#inLib').addEventListener('change',async e=>{
-  const files=[...(e.target.files||[])];e.target.value='';if(!files.length||!curJob)return;
-  const jobId=curJob.id,b=busySheet('Fotos werden übernommen …');let ok=0,bad=0;
-  for(let i=0;i<files.length;i++){b.set(`Foto ${i+1} von ${files.length} wird gespeichert und geprüft …`,i/files.length);
-    const c=captureFile(files[i],jobId,files[i].lastModified||now());await c.done;c.state==='ok'?ok++:bad++;}
-  b.close();toast(`${plural(ok,'Foto','Fotos')} gespeichert${bad?`, ${bad} fehlgeschlagen`:''}. Noch benennen.`,4000);refreshJobSoon();
-});
-
-function chipsHtml(){
-  let h='',open=false;
-  for(const l of LABELS){
-    if(l.t==='g'){if(open)h+='</div></div>';h+=`<div class="cg"><div class="cgh">${esc(l.n)}</div><div class="chips">`;open=true;}
-    else{if(!open){h+='<div class="cg"><div class="chips">';open=true;}
-      h+=`<button type="button" class="chip${l.x?' x':''}" data-n="${esc(l.n)}"${l.x?' data-x="1"':''}>${esc(l.n)}${l.x?' …':''}</button>`;}
+/* ====================== Auftrag ====================== */
+const mqWide=matchMedia('(min-width: 700px)');
+try{mqWide.addEventListener('change',()=>render(true));}catch{try{mqWide.addListener(()=>render(true));}catch{}}
+async function viewJob(id,tab){
+  const job=await dbGet('jobs',id);if(!job){location.hash='#/';return;}
+  const [photos,notes]=await Promise.all([dbByJob('photos',id),dbByJob('notes',id)]);
+  photos.sort(byOrder);
+  const has=photos.length||notes.some(n=>n.text.trim()),ok=has&&saveState(job)==='ok';
+  const pill=job.archived?'<button class="pill" id="hClose">Archiviert</button>':`<button class="pill ${ok?'ok':''}" id="hClose">${ok?'✓ Gesichert':'Abschließen'}</button>`;
+  setHeader({title:job.title,back:job.archived?'#/archive':'#/',right:pill,titleBtn:true});
+  $('#hTitle').onclick=()=>jobSheet(job);
+  $('#hClose').onclick=()=>closeSheet(job);
+  const wide=mqWide.matches,bar=$('#actbar');
+  bar.hidden=!wide&&tab==='notes';
+  bar.innerHTML=`<button class="btn big lib" id="bLib" aria-label="Aus Mediathek">${ICON.image}</button><button class="btn primary big cam" id="bCam">${ICON.camera}<span>Foto</span></button>`;
+  $('#bCam').onclick=()=>{capCtx={jobId:job.id,cam:true};$('#inCam').click();};
+  $('#bLib').onclick=()=>{capCtx={jobId:job.id,cam:false};$('#inLib').click();};
+  if(wide){
+    $('#tabs').hidden=true;
+    $('#main').innerHTML='<div class="split"><div id="colP"></div><div id="colN"></div></div>';
+    renderPhotos(job,photos,notes,$('#colP'));await renderNotes(job,notes,$('#colN'));return;
   }
-  if(open)h+='</div></div>';return h;
+  setTabs(id,tab,photos.length,notes.filter(n=>n.text.trim()).length);
+  if(tab==='notes')await renderNotes(job,notes,$('#main'));else renderPhotos(job,photos,notes,$('#main'));
 }
-function wireChips(box,input,onPick){
-  box.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
-    $$('.chip.on',box).forEach(x=>x.classList.remove('on'));c.classList.add('on');
-    const x=!!c.dataset.x;input.value=c.dataset.n+(x?' ':'');
-    if(x){input.focus();try{input.setSelectionRange(input.value.length,input.value.length);}catch{}}
-    onPick&&onPick(x);});
-}
-function captureScreen(c){
-  const old=$('#capScr');if(old&&old._close)old._close(true);
-  const url=URL.createObjectURL(c.file);
-  const el=document.createElement('div');el.className='cap-scr';el.id='capScr';
-  el.innerHTML=`<div class="pv"><img src="${url}" alt="Vorschau"><span class="pill" id="cSt">wird gespeichert …</span></div>
-    <div class="nmrow"><input id="cName" type="text" placeholder="Bezeichnung – Baustein tippen, schreiben oder diktieren" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Bezeichnung"><button class="ibtn" id="cClr" aria-label="Bezeichnung leeren">${ICON.close}</button></div>
-    <div class="chipsWrap" id="cChips">${chipsHtml()}</div>
-    <div class="act"><button class="btn" id="cRetake">Wiederholen</button><button class="btn" id="cFin">Fertig</button><button class="btn primary big" id="cNext">${ICON.cam} Speichern</button></div>`;
-  document.body.appendChild(el);
-  const g=id=>$(id,el),name=g('#cName');
-  let closed=false;
-  const close=(keep)=>{if(closed)return;closed=true;URL.revokeObjectURL(url);el.remove();if(keep&&!c.discard&&c.name===null)setCaptureName(c,name.value.trim());};
-  el._close=close;
-  const pill=()=>{const p=g('#cSt');if(!p)return;if(c.state==='ok'){p.className='pill ok';p.innerHTML=ICON.check.replace(/22/g,'14')+' gespeichert und geprüft';}else if(c.state==='error'){p.className='pill err';p.textContent='NICHT gespeichert';}};
-  c.listeners.push(()=>{pill();if(c.state==='error'&&!c.discard){if(!closed){close(false);}showFailed();}});pill();
-  const commit=mode=>{setCaptureName(c,name.value.trim());close(false);if(mode==='next')openCamera();else refreshJobSoon();};
-  wireChips(g('#cChips'),name,x=>{if(S.quick&&!x)commit('next');});
-  name.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();name.blur();}});
-  g('#cClr').onclick=()=>{name.value='';$$('.chip.on',el).forEach(x=>x.classList.remove('on'));name.focus();};
-  g('#cNext').onclick=()=>commit('next');
-  g('#cFin').onclick=()=>commit('done');
-  g('#cRetake').onclick=()=>{discardCapture(c);close(false);openCamera();};
-}
-let failedSheet=null;
-function showFailed(){
-  if(!failed.length)return;
-  if(failedSheet&&!failedSheet.closed&&document.contains(failedSheet.el)){failedSheet.draw();return;}
-  const s=openSheet(`<h3>Nicht gespeicherte Fotos</h3><p>Diese Fotos liegen nur noch im Arbeitsspeicher. Bitte <b>erneut speichern</b> oder über „Teilen“ in Fotos sichern. App bis dahin nicht schließen.</p><div class="stack" id="fl"></div><div class="stack" style="margin-top:10px"><button class="btn" id="fX">Schließen</button></div>`,{sticky:true});
-  $('#fX',s.sheet).onclick=s.close;
-  const draw=()=>{const box=$('#fl',s.sheet);box.innerHTML='';
-    if(!failed.length){box.innerHTML='<p>Alles gespeichert.</p>';return;}
-    failed.forEach((c,k)=>{const r=document.createElement('div');r.className='card';
-      r.innerHTML=`<div class="small muted">${esc(c.name||'ohne Bezeichnung')} · ${fmtDT(c.created)} · ${esc(c.error&&c.error.message||'')}</div><div class="row" style="margin-top:8px"><button class="btn primary grow" data-r>Erneut speichern</button><button class="btn grow" data-s>Teilen</button></div>`;
-      $('[data-r]',r).onclick=async()=>{const i=failed.indexOf(c);if(i>=0)failed.splice(i,1);const n=captureFile(c.file,c.jobId,c.created);n.name=c.name;await n.done;if(n.state==='ok'){toast('Gespeichert und geprüft');}draw();refreshJobSoon();};
-      $('[data-s]',r).onclick=async()=>{const f=new File([c.file],(safeName(c.name)||'Foto')+'.jpg',{type:c.file.type||'image/jpeg'});
-        if(canShareFiles([f])){try{await navigator.share({files:[f]});}catch(e){}}else downloadBlob(f,f.name);};
-      box.appendChild(r);});};
-  failedSheet={get closed(){return s.closed;},el:s.el,draw};
-  draw();
+function renderPhotos(job,photos,notes,m){
+  const un=photos.filter(p=>p.unnamed),has=photos.length||notes.some(n=>n.text.trim()),sv=saveState(job);
+  let h='<div class="pad">';
+  if(has&&sv!=='ok')h+=`<button class="banner" id="bSv">⚠ ${sv==='never'?'Noch nicht gesichert':'Änderungen seit der letzten Sicherung'} – nach dem Termin oben rechts „Abschließen“ tippen.</button>`;
+  if(un.length)h+=`<button class="banner" id="bUn">${un.length} Foto${un.length>1?'s':''} ohne Bezeichnung – tippen zum Benennen</button>`;
+  if(photos.length>1)h+='<div class="muted small">Zum Sortieren ein Foto gedrückt halten und ziehen.</div>';
+  h+=photos.length?`<div class="grid">${photos.map((p,i)=>`<button class="tile ${p.unnamed?'un':''}" data-i="${i}" data-id="${p.id}"><img src="${objUrl(toBlob(p.thumb))}" alt=""><span class="idx">${i+1}</span><span class="cap">${p.name?esc(p.name):'Ohne Bezeichnung'}</span></button>`).join('')}</div>`:`<div class="empty">Noch keine Fotos.<br>Unten auf „Foto“ tippen, um die Kamera zu öffnen.</div>`;
+  h+='</div>';m.innerHTML=h;
+  const bs=$('#bSv',m);if(bs)bs.onclick=()=>closeSheet(job);
+  const bu=$('#bUn',m);if(bu)bu.onclick=()=>openViewer(photos,photos.findIndex(p=>p.unnamed));
+  m.querySelectorAll('.tile').forEach(t=>t.onclick=()=>openViewer(photos,+t.dataset.i));
+  const grid=$('.grid',m);if(grid&&photos.length>1)wireGridDrag(grid,async ids=>{await saveOrder(ids);render(true);});
 }
 
-/* ---------- Foto-Ansicht: ansehen, umbenennen, löschen ---------- */
-async function openViewer(startId,unnamedMode){
-  const jobId=curJob.id;let list=await photosOf(jobId);let i=Math.max(0,list.findIndex(p=>p.id===startId));
+/* ====================== Notizen ====================== */
+async function renderNotes(job,notes,m){
+  notes.sort((a,b)=>a.created-b.created);
+  let note=notes[0]||null;
+  if(notes.length>1){ // frühere Einzelnotizen zu einem Text zusammenführen
+    note={...notes[0],text:notes.map(n=>n.text.trim()).filter(Boolean).join('\n\n'),updated:Date.now()};
+    await dbTx(['notes'],t=>{t.notes.put(note);notes.slice(1).forEach(n=>t.notes.delete(n.id));});
+  }
+  m.innerHTML=`<div class="pad"><textarea id="jNote" class="jnote" placeholder="Notizen zum Auftrag – einfach lostippen …" aria-label="Notizen zum Auftrag" autocapitalize="sentences">${esc(note?note.text:'')}</textarea><div class="muted small" id="jNoteSt" style="margin-top:6px">${note?'Gespeichert '+fmtDT(note.updated):'Wird automatisch gespeichert'}</div></div>`;
+  const ta=$('#jNote',m),stEl=$('#jNoteSt',m);let t=null,chain=Promise.resolve();
+  const save=()=>{clearTimeout(t);t=null;const text=ta.value;
+    chain=chain.then(async()=>{
+      const now=Date.now();
+      if(!text.trim()){if(note){await dbDel('notes',note.id);note=null;await touchJob(job.id);}stEl.textContent='Wird automatisch gespeichert';return;}
+      if(!note)note={id:uid(),jobId:job.id,text:'',created:now,updated:now};
+      if(note.text===text)return;
+      note.text=text;note.updated=now;await dbPut('notes',note);await touchJob(job.id);stEl.textContent='Gespeichert '+fmtDT(now);
+    }).catch(e=>{stEl.textContent='⚠ Speichern fehlgeschlagen: '+e.message;});
+    return chain;};
+  ta.addEventListener('input',()=>{stEl.textContent='…';clearTimeout(t);t=setTimeout(save,400);});
+  ta.addEventListener('blur',()=>{save();});
+  pendingNoteSave=()=>t!==null?save():chain;
+}
+
+/* ====================== Fotoaufnahme ====================== */
+let capCtx=null,queue=[],capBusy=false;
+function onFiles(input){
+  const files=[...input.files];input.value='';
+  if(!files.length||!capCtx)return;
+  files.forEach((f,i)=>queue.push({file:f,jobId:capCtx.jobId,cam:capCtx.cam,n:i+1,total:files.length,left:files.length-i-1}));
+  processQueue();
+}
+$('#inCam').addEventListener('change',e=>onFiles(e.target));
+$('#inLib').addEventListener('change',e=>onFiles(e.target));
+async function processQueue(){
+  if(capBusy)return;capBusy=true;let skipAll=false;
+  try{
+    while(queue.length){
+      const it=queue.shift();let rec,full;
+      try{
+        const x=await ingest(it.file);full=x.full;
+        rec={id:uid(),jobId:it.jobId,name:'',note:'',created:(!it.cam&&it.file.lastModified>0)?it.file.lastModified:Date.now(),order:await nextOrder(it.jobId),w:x.w,h:x.h,thumb:await x.thumb.arrayBuffer(),unnamed:true};
+        await storePhoto(rec,await full.arrayBuffer());
+        touchJob(it.jobId);
+      }catch(e){
+        console.error(e);
+        if(full)deliverSheet(full,`Foto_${isoDate(Date.now())}_${Date.now()%100000}.jpg`,'Speichern fehlgeschlagen!',null,`<b>Das Foto konnte nicht in der App gespeichert werden (${esc(e.message)}).</b> Sichere es jetzt über „Teilen“ in „Dateien“ oder „Fotos“, sonst geht es verloren.`);
+        else toast('Foto konnte nicht verarbeitet werden: '+e.message);
+        continue;
+      }
+      render(true);
+      if(skipAll)continue;
+      const r=await nameNew(full,it);
+      if(r.action==='discard'){await deletePhoto(rec.id);toast('Foto verworfen');}
+      else{
+        if(r.name){await updatePhoto(rec.id,{name:r.name,unnamed:false});await rememberRecent(r.name);toast('✓ Gespeichert: '+r.name);}
+        else toast('Gespeichert – ohne Bezeichnung');
+        if(r.action==='laterAll')skipAll=true;
+      }
+      render(true);
+    }
+  }finally{capBusy=false;}
+}
+/* ====================== Benennen (Vollbild, für neue und vorhandene Fotos) ====================== */
+function namerShell(){
+  const ov=document.createElement('div');ov.className='namer';
+  ov.innerHTML=`<div class="nTop"><button class="ibtn" data-a="close" aria-label="Schließen">${ICON.close}</button><span class="nCnt"></span><span class="nTools"></span></div>
+    <div class="nImg" data-a="zoom"><img alt=""></div>
+    <div class="nBody">
+      <div class="nHead"><div class="nField"><input id="nN" placeholder="Baustein antippen oder tippen …" enterkeyhint="done" autocomplete="off" autocapitalize="sentences" spellcheck="false"><button class="ibtn nClr" data-a="clr" aria-label="Feld leeren">${ICON.close}</button></div><div class="sugg"></div></div>
+      <div class="lgrid"></div>
+    </div>
+    <div class="nBar"></div>`;
+  $('#modal').appendChild(ov);return ov;
+}
+function wireNamerLabels(ov,labels,recent){
+  recent=recent||[];
+  const grid=$('.lgrid',ov),inp=$('#nN',ov),sg=$('.sugg',ov);
+  const draw=()=>{
+    const q=inp.dataset.dirty?normTxt(inp.value.trim()):'',cur=inp.value.trim();
+    let list=labels;
+    if(q){list=labels.map((l,i)=>({l,i,r:rankLabel(l,q)})).filter(x=>x.r>=0).sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.l);}
+    grid.innerHTML=list.map(l=>`<button class="lbM ${l===cur?'sel':''}" data-l="${esc(l)}">${q?hlLabel(l,q):esc(l)}</button>`).join('')
+      ||'<div class="muted small" style="grid-column:1/-1;padding:6px 2px">Kein Baustein passt – „Speichern“ übernimmt den getippten Text.</div>';
+    // Vorschlagszeile direkt unter dem Feld (bleibt über der Tastatur sichtbar)
+    let chips=[];
+    if(q){const rq=recent.filter(r=>!labels.includes(r)&&rankLabel(r,q)>=0);chips=[...list.slice(0,6),...rq.slice(0,2)].slice(0,7).map(l=>({l,h:hlLabel(l,q)}));}
+    else if(!cur&&recent.length)chips=recent.slice(0,6).map(l=>({l,h:esc(l)}));
+    sg.innerHTML=chips.length?(q?'':'<span class="sgl">Zuletzt:</span>')+chips.map(c=>`<button class="sg ${c.l===cur?'sel':''}" data-l="${esc(c.l)}">${c.h}</button>`).join(''):'';
+    $('.nClr',ov).style.visibility=inp.value?'visible':'hidden';
+  };
+  const pick=l=>{
+    inp.value=l;inp.dataset.dirty='';inp.dataset.lab='1';draw();
+    const sv=$('[data-a=save]',ov);if(sv){sv.classList.remove('pulse');void sv.offsetWidth;sv.classList.add('pulse');}
+  };
+  grid.addEventListener('click',e=>{const m=e.target.closest('.lbM');if(m)pick(m.dataset.l);});
+  sg.addEventListener('pointerdown',e=>{if(e.target.closest('.sg'))e.preventDefault();});  // Tastatur bleibt offen
+  sg.addEventListener('click',e=>{const m=e.target.closest('.sg');if(m)pick(m.dataset.l);});
+  inp.addEventListener('input',()=>{if(!inp.value)inp.dataset.lab='';if(!inp.dataset.lab)inp.dataset.dirty='1';draw();});
+  inp.addEventListener('focus',()=>{ov.classList.add('typing');setTimeout(()=>{try{if(inp.selectionStart===inp.selectionEnd)inp.setSelectionRange(inp.value.length,inp.value.length);}catch{}},0);});
+  inp.addEventListener('blur',()=>setTimeout(()=>ov.classList.remove('typing'),120));
+  ov.addEventListener('click',e=>{if(e.target.closest('[data-a=clr]')){inp.value='';inp.dataset.dirty='';inp.dataset.lab='';draw();inp.focus();}});
+  return draw;
+}
+function closeNamer(ov){ov.classList.add('out');setTimeout(()=>ov.remove(),180);}
+async function nameNew(full,it){
+  const labels=await getLabels(),recent=await getRecent(),url=URL.createObjectURL(full),ov=namerShell();
+  $('.nImg img',ov).src=url;
+  $('.nCnt',ov).textContent=it.total>1?`Foto ${it.n} von ${it.total}`:'Neues Foto';
+  $('.nBar',ov).innerHTML=`<button class="btn danger nav" data-a="disc" aria-label="Foto verwerfen">${ICON.trash}</button><button class="btn" data-a="later">${it.left>0?'Später':'Später benennen'}</button>${it.left>0?'<button class="btn" data-a="all">Rest später</button>':''}<button class="btn primary save" data-a="save">Speichern</button>`;
+  return new Promise(res=>{
+    let done=false;const inp=$('#nN',ov);
+    const fin=v=>{if(done)return;done=true;URL.revokeObjectURL(url);closeNamer(ov);res(v);};
+    const draw=wireNamerLabels(ov,labels,recent);draw();
+    const saveTyped=()=>{const v=inp.value.trim();if(!v){toast('Erst Baustein antippen oder Bezeichnung tippen');return;}fin({action:'save',name:v});};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveTyped();}});
+    ov.addEventListener('click',async e=>{
+      const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+      if(k==='zoom')ov.classList.toggle('zoom');
+      else if(k==='save')saveTyped();
+      else if(k==='close'||k==='later')fin({action:'later'});
+      else if(k==='all')fin({action:'laterAll'});
+      else if(k==='disc'){if(await confirmSheet('Dieses Foto verwerfen?','Verwerfen'))fin({action:'discard'});}
+    });
+  });
+}
+function openViewer(list,start){return editPhotos(list,start);}
+async function editPhotos(list,start){
   if(!list.length)return;
-  const el=document.createElement('div');el.className='cap-scr';el.id='capScr';
-  el.innerHTML=`<div class="pv"><img id="vImg" alt=""><span class="cnt" id="vCnt"></span></div>
-    <div class="nmrow"><input id="vName" type="text" placeholder="Bezeichnung" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Bezeichnung"><button class="ibtn" id="vDel" aria-label="Foto löschen" style="color:var(--danger)">${ICON.trash}</button></div>
-    <div class="chipsWrap" id="vChips">${chipsHtml()}</div>
-    <div class="act v"><button class="btn" id="vPrev" aria-label="Vorheriges">${ICON.prev}</button><button class="btn" id="vNext" aria-label="Nächstes">${ICON.next}</button><span></span><button class="btn primary" id="vClose">Fertig</button></div>`;
-  document.body.appendChild(el);
-  const g=id=>$(id,el),name=g('#vName');let url=null,closed=false,busy=false;
-  const save=async()=>{const p=list[i];if(!p)return;const n=name.value.trim();if(n!==(p.name||'')){p.name=n;try{await patch('photos',p.id,{name:n});}catch(e){toast('Nicht gespeichert: '+e.message);}}};
-  const show=async k=>{busy=true;i=k;const p=list[i];
-    g('#vCnt').textContent=`${i+1} / ${list.length}`;name.value=p.name||'';$$('.chip.on',el).forEach(x=>x.classList.remove('on'));
-    g('#vPrev').classList.toggle('off',i<=0);g('#vNext').classList.toggle('off',i>=list.length-1);
-    try{const b=await imageBlob(p);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);g('#vImg').src=url;}
-    catch(e){g('#vImg').removeAttribute('src');toast(e.message);}busy=false;};
-  const close=async(sync)=>{if(closed)return;closed=true;if(!sync)await save();else save();if(url)URL.revokeObjectURL(url);el.remove();refreshJobSoon();};
-  el._close=close;
-  const go=async d=>{if(busy)return;const k=i+d;if(k<0||k>=list.length)return;await save();await show(k);};
-  g('#vPrev').onclick=()=>go(-1);g('#vNext').onclick=()=>go(1);g('#vClose').onclick=()=>close();
-  name.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();name.blur();}});
-  name.addEventListener('blur',save);
-  wireChips(g('#vChips'),name,async x=>{if(x)return;await save();
-    if(unnamedMode){const k=list.findIndex((p,j)=>j!==i&&!p.name);if(k>=0)await show(k);else{toast('Alle Fotos benannt');close();}}});
-  let sx=null;const pv=$('.pv',el);
-  pv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
-  pv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(dx>60)go(-1);else if(dx<-60)go(1);});
-  g('#vDel').onclick=async()=>{if(!await confirmSheet('Dieses Foto löschen?'))return;const p=list[i];await deletePhoto(p.id);list.splice(i,1);
-    if(!list.length){close();return;}await show(Math.min(i,list.length-1));};
+  const labels=await getLabels(),recent=await getRecent(),ov=namerShell(),inp=$('#nN',ov),img=$('.nImg img',ov);
+  let i=Math.max(0,start|0),url=null,busy=false;
+  $('.nTools',ov).innerHTML=`<button class="ibtn" data-a="rot" aria-label="Drehen">${ICON.rotate}</button><button class="ibtn" data-a="share" aria-label="Teilen">${ICON.share}</button><button class="ibtn d" data-a="del" aria-label="Löschen">${ICON.trash}</button>`;
+  $('.nBar',ov).innerHTML=`<button class="btn nav" data-a="prev" aria-label="Vorheriges Foto">‹</button><button class="btn primary save" data-a="save">Speichern</button><button class="btn nav" data-a="next" aria-label="Nächstes Foto">›</button>`;
+  const draw=wireNamerLabels(ov,labels,recent);
+  const nextUnnamed=()=>{for(let k=1;k<list.length;k++){const j=(i+k)%list.length;if(!list[j].name)return j;}return -1;};
+  async function flush(){
+    const p=list[i];if(!p)return;
+    const v=inp.value.trim();if(v===(p.name||''))return;
+    const patch={name:v,unnamed:!v};await updatePhoto(p.id,patch);Object.assign(p,patch);
+  }
+  async function show(n){
+    busy=true;i=n;const p=list[i];
+    $('.nCnt',ov).textContent=`Foto ${i+1} von ${list.length}`;
+    inp.value=p.name||'';inp.dataset.dirty='';inp.dataset.lab=p.name?'1':'';
+    draw();$('.nBody',ov).scrollTop=0;
+    $('[data-a=prev]',ov).disabled=i===0;$('[data-a=next]',ov).disabled=i===list.length-1;
+    const b=await getFull(p.id);
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b||toBlob(p.thumb));img.src=url;busy=false;
+    if(!b)toast('Originalbild nicht lesbar – bitte Backup prüfen');
+  }
+  async function save(name){
+    if(busy)return;busy=true;
+    const p=list[i];name=(name||'').trim();
+    if(name!==(p.name||'')){const patch={name,unnamed:!name};await updatePhoto(p.id,patch);Object.assign(p,patch);}
+    if(name){await rememberRecent(name);const k=recent.indexOf(name);if(k>=0)recent.splice(k,1);recent.unshift(name);recent.length=Math.min(recent.length,8);}
+    busy=false;
+    toast(name?'✓ Gespeichert: '+name:'Bezeichnung entfernt');
+    const nx=nextUnnamed();
+    if(nx>=0)await show(nx);else close();
+  }
+  function close(){if(url)URL.revokeObjectURL(url);closeNamer(ov);render(true);}
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save(inp.value);}});
+  ov.addEventListener('click',async e=>{
+    const a=e.target.closest('[data-a]');if(!a||busy)return;const k=a.dataset.a,p=list[i];
+    if(k==='zoom')ov.classList.toggle('zoom');
+    else if(k==='save')save(inp.value);
+    else if(k==='close'){await flush();close();}
+    else if(k==='prev'&&i>0){await flush();await show(i-1);}
+    else if(k==='next'&&i<list.length-1){await flush();await show(i+1);}
+    else if(k==='rot'){
+      busy=true;
+      try{const b=await getFull(p.id);const r=await rotateBlob(b);const th=await (await makeThumb(r.blob)).arrayBuffer();const rb=await r.blob.arrayBuffer();
+        await dbTx(['photos','blobs'],t=>{t.blobs.put({id:p.id,data:rb});p.thumb=th;p.w=r.w;p.h=r.h;t.photos.put(p);});touchJob(p.jobId);
+        if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(r.blob);img.src=url;
+      }catch(err){toast('Drehen fehlgeschlagen');}
+      busy=false;
+    }
+    else if(k==='share'){
+      const b=await getFull(p.id);if(!b)return;
+      const f=new File([b],`${safe(inp.value)||'Foto'}.jpg`,{type:'image/jpeg'});
+      try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast('Teilen wird hier nicht unterstützt');}catch(err){}
+    }
+    else if(k==='del'){
+      if(!await confirmSheet('Dieses Foto löschen?'))return;
+      await deletePhoto(p.id);list.splice(i,1);toast('Foto gelöscht');
+      if(!list.length){close();return;}
+      await show(Math.min(i,list.length-1));
+    }
+  });
+  let sx=null;
+  $('.nImg',ov).addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  $('.nImg',ov).addEventListener('touchend',async e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)<70||busy)return;e.preventDefault();await flush();if(dx>0&&i>0)await show(i-1);else if(dx<0&&i<list.length-1)await show(i+1);});
   await show(i);
 }
 
-/* =====================================================================
-   Abschluss: Fotos sichern, Auftrags-ZIP, Export für LORA, Archivieren
-   ===================================================================== */
-async function closingSheet(){
-  if(!curJob)return;await flushNote();
-  const job=curJob,[photos,note]=await Promise.all([photosOf(job.id),dbGet('notes',job.id)]),st=jobState(photos,note);
-  const s=openSheet(`<h3>Abschluss</h3><div class="stack">
-    <button class="step ${st.count&&!st.notInPhotos?'done':''}" id="kPh"><span class="ico">${st.count&&!st.notInPhotos?ICON.check:ICON.photos}</span><span class="tx"><b>1 · In Apple Fotos sichern</b><span>${!st.count?'noch keine Fotos':st.notInPhotos?plural(st.notInPhotos,'Foto','Fotos')+' noch nicht in Fotos':'alle '+st.count+' Fotos in Fotos gesichert'}</span></span></button>
-    <button class="step ${job.zipAt&&st.secured?'done':''}" id="kZip"><span class="ico">${job.zipAt&&st.secured?ICON.check:ICON.cloud}</span><span class="tx"><b>2 · Auftrags-ZIP in iCloud Drive</b><span>${job.zipAt?'zuletzt '+fmtDT(job.zipAt):'Fotos + Notizen als eine Datei'}${st.notesOpen?' · Notizen noch nicht gesichert':''}</span></span></button>
-    <button class="step ${job.loraAt?'done':''}" id="kLora"><span class="ico">${job.loraAt?ICON.check:ICON.upload}</span><span class="tx"><b>3 · Export für LORA</b><span>${job.loraAt?'zuletzt '+fmtDT(job.loraAt):'JPEGs ca. '+(S.targetKB>=1000?(S.targetKB/1000).toString().replace('.',',')+' MB':S.targetKB+' KB')+', Name „01_Bezeichnung.jpg“'}</span></span></button>
-    <button class="step ${job.archived?'done':''}" id="kArch"><span class="ico">${job.archived?ICON.check:ICON.archive}</span><span class="tx"><b>4 · ${job.archived?'Archiviert':'Archivieren'}</b><span>${job.archived?'Tippen, um wieder zu aktivieren':'nach dem LORA-Upload'}</span></span></button>
-    <button class="btn" id="kX">Schließen</button></div>`);
-  const g=id=>$(id,s.sheet);g('#kX').onclick=s.close;
-  g('#kPh').onclick=()=>{s.close();toPhotos(job);};
-  g('#kZip').onclick=()=>{s.close();jobZip(job);};
-  g('#kLora').onclick=()=>{s.close();loraExport(job);};
-  g('#kArch').onclick=()=>{s.close();setArchived(job,!job.archived);};
+/* ====================== Export ====================== */
+function photoFileNames(photos){
+  const pad=Math.max(2,String(photos.length).length);
+  return photos.map((p,i)=>`${String(i+1).padStart(pad,'0')}_${safe(p.name)||'Foto'}.jpg`);
 }
-async function readFiles(photos,names,b){
-  const files=[];
-  for(let i=0;i<photos.length;i++){b&&b.set(`Foto ${i+1} von ${photos.length} wird gelesen …`,i/photos.length);
-    const r=await dbGet('images',photos[i].id),buf=r&&asBuf(r.buf);if(!buf)throw new Error(`Foto ${i+1} (${photos[i].name||'ohne Bezeichnung'}) nicht lesbar`);
-    if(r.crc!=null&&crc32(buf)!==r.crc)throw new Error(`Foto ${i+1} ist beschädigt (Prüfsumme)`);
-    files.push(new File([buf],names[i],{type:photos[i].type||'image/jpeg',lastModified:photos[i].created}));}
-  return files;
+function jobText(job,photos,names,notes){
+  const L=[`Auftrag: ${job.title}`];
+  if(job.address)L.push(`Adresse: ${job.address}`);
+  if(job.ref)L.push(`Auftragsnummer/Az.: ${job.ref}`);
+  L.push(`Angelegt: ${fmtDT(job.created)}`,`Exportiert: ${fmtDT(Date.now())}`,'',`FOTOS (${photos.length})`);
+  photos.forEach((p,i)=>{L.push(names[i]);if(p.note)L.push('    '+p.note.replace(/\n/g,'\n    '));});
+  const ns=[...notes].sort((a,b)=>a.created-b.created).filter(n=>n.text.trim());
+  L.push('',`NOTIZEN (${ns.length})`);
+  ns.forEach(n=>{L.push(`[${fmtDT(n.created)}]`,n.text.trim(),'');});
+  return L.join('\n');
 }
-async function toPhotos(job,all){
-  const photos=await photosOf(job.id);if(!photos.length){toast('Noch keine Fotos');return;}
-  const names=numberedNames(photos,true);
-  let idx=photos.map((p,i)=>i);if(!all){const open=idx.filter(i=>!photos[i].inPhotos);if(open.length)idx=open;}
-  const b=busySheet('Fotos werden vorbereitet …');let files;
-  try{files=await readFiles(idx.map(i=>photos[i]),idx.map(i=>names[i]),b);}catch(e){b.close();toast(e.message,5000);return;}
-  b.close();
-  const batches=[];for(let k=0;k<files.length;){let n=0,sz=0;while(k+n<files.length&&n<40&&(n===0||sz+files[k+n].size<=200e6)){sz+=files[k+n].size;n++;}batches.push({files:files.slice(k,k+n),ids:idx.slice(k,k+n).map(i=>photos[i].id)});k+=n;}
-  deliverSheet({title:'In Apple Fotos sichern',
-    text:`${plural(files.length,'Foto','Fotos')}${idx.length<photos.length?' (die noch nicht gesicherten)':''}. Im Teilen-Menü <b>„${files.length===1?'Bild':files.length+' Bilder'} sichern“</b> wählen.`,
-    items:batches.map((bt,k)=>({label:batches.length>1?`Teil ${k+1} von ${batches.length} teilen`:'Jetzt teilen',sub:plural(bt.files.length,'Foto','Fotos')+' · '+fmtSize(bt.files.reduce((s,f)=>s+f.size,0)),files:bt.files,
-      onDone:async()=>{const t=now();await tx(['photos'],'readwrite',o=>{bt.ids.forEach(id=>{const r=o.photos.get(id);r.onsuccess=()=>{if(r.result){r.result.inPhotos=t;o.photos.put(r.result);}};});});refreshJobSoon();}})),
-    hint:idx.length<photos.length?'Bereits gesicherte Fotos werden nicht doppelt angeboten.':''});
-}
-function notesTxt(job,photos,names,note){
-  const L=[`Auftrag: ${job.address}`,`Angelegt: ${fmtDT(job.created)}`,`Gesichert: ${fmtDT(now())}`,'','NOTIZEN','',(note&&note.text||'').trim()||'(keine)','',`FOTOS (${photos.length})`];
-  photos.forEach((p,i)=>L.push(names[i]));return L.join('\r\n')+'\r\n';
-}
-async function jobZip(job){
-  await flushNote();
-  const [photos,note]=await Promise.all([photosOf(job.id),dbGet('notes',job.id)]);
-  const names=numberedNames(photos,true);const b=busySheet('Auftrags-ZIP wird erstellt …');
+async function zipExport(job){
+  const photos=(await dbByJob('photos',job.id)).sort(byOrder),notes=await dbByJob('notes',job.id);
+  const names=photoFileNames(photos);
+  const b=busySheet('ZIP wird erstellt …');const t0=Date.now();
   try{
-    const files=await readFiles(photos,names,b);b.set('ZIP wird zusammengesetzt …',1);
-    const meta={format:'besi-auftrag',version:2,app:APP_VERSION,exported:now(),jobs:[job],notes:note?[note]:[],photos:photos.map((p,i)=>({...p,file:'Fotos/'+names[i]}))};
-    const z=await buildZip([{name:'Notizen.txt',data:notesTxt(job,photos,numberedNames(photos,false),note)},...files.map((f,i)=>({name:'Fotos/'+names[i],data:f,crc:photos[i].crc})),{name:'besi-auftrag.json',data:JSON.stringify(meta)}]);
-    const zf=new File([z],`Besichtigung_${safeName(job.address)||'Auftrag'}_${isoDate(now())}.zip`,{type:'application/zip'});b.close();
-    const t0=now();
-    deliverSheet({title:'Auftrags-ZIP',text:`${esc(zf.name)} · ${fmtSize(zf.size)}<br>Im Teilen-Menü <b>„In Dateien sichern“</b> → iCloud Drive wählen.`,
-      items:[{label:'Jetzt teilen',files:[zf],onDone:async()=>{await tx(['photos','notes','jobs'],'readwrite',o=>{photos.forEach(p=>{const r=o.photos.get(p.id);r.onsuccess=()=>{if(r.result){r.result.inZip=t0;o.photos.put(r.result);}};});
-        const n=o.notes.get(job.id);n.onsuccess=()=>{if(n.result&&(n.result.updated||0)<=t0){n.result.securedAt=t0;o.notes.put(n.result);}};
-        const j=o.jobs.get(job.id);j.onsuccess=()=>{if(j.result){j.result.zipAt=t0;o.jobs.put(j.result);}};});
-        if(curJob&&curJob.id===job.id)curJob.zipAt=t0;refreshJobSoon();}}],
-      hint:'Die ZIP-Datei lässt sich in den Einstellungen unter „Backup wiederherstellen“ wieder einspielen.'});
-  }catch(e){b.close();console.error(e);toast('ZIP fehlgeschlagen: '+e.message,5000);}
-}
-async function loraExport(job){
-  const photos=await photosOf(job.id);if(!photos.length){toast('Noch keine Fotos');return;}
-  const names=numberedNames(photos,false),target=S.targetKB*1000,limit=S.loraMB*1e6*0.95;
-  const b=busySheet('Export wird erstellt …');const files=[];
-  try{
-    for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} wird verkleinert …`,i/photos.length);
-      const out=await encodeTarget(await imageBlob(photos[i]),target);files.push(new File([out],names[i],{type:'image/jpeg',lastModified:photos[i].created}));await sleep(0);}
-  }catch(e){b.close();toast('Export fehlgeschlagen: '+e.message,5000);return;}
-  b.close();
-  const total=files.reduce((s,f)=>s+f.size,0),packs=splitPackages(files,limit),un=photos.filter(p=>!p.name).length;
-  deliverSheet({title:'Export für LORA',
-    text:`${plural(files.length,'Foto','Fotos')} · ${fmtSize(total)} · ${names[0]} … ${names[names.length-1]}${packs.length>1?`<br>Über dem LORA-Limit von ${S.loraMB} MB, deshalb <b>${packs.length} Pakete</b>, jedes einzeln hochladen.`:''}${un?`<br><b>${plural(un,'Foto ist','Fotos sind')} ohne Bezeichnung</b> und heißen „Foto“.`:''}<br>Im Teilen-Menü „In Dateien sichern“ wählen und von dort in LORA hochladen.`,
-    items:packs.map((p,k)=>({label:packs.length>1?`Paket ${k+1} von ${packs.length} teilen`:'Jetzt teilen',sub:`${plural(p.length,'Foto','Fotos')} (${p[0].name.split('_')[0]}–${p[p.length-1].name.split('_')[0]}) · ${fmtSize(p.reduce((s,f)=>s+f.size,0))}`,files:p,zipName:`LORA_${safeName(job.address)||'Auftrag'}${packs.length>1?'_Paket'+(k+1):''}.zip`,
-      onDone:async()=>{if(k===packs.length-1){await patch('jobs',job.id,{loraAt:now()});if(curJob&&curJob.id===job.id)curJob.loraAt=now();}}})),
-    hint:'„ZIP“ packt das Paket stattdessen in eine ZIP-Datei.'});
-}
-
-/* =====================================================================
-   Gesamtbackup (in Teilen ≤ 250 MB) und Wiederherstellen
-   ===================================================================== */
-const PART_LIMIT=250e6;
-async function fullBackup(){
-  await flushNote();
-  const [jobs,photos,notes]=await Promise.all([dbAll('jobs'),dbAll('photos'),dbAll('notes')]);
-  photos.sort((a,b)=>(a.jobId<b.jobId?-1:a.jobId>b.jobId?1:0)||byOrder(a,b));
-  const parts=splitPackages(photos.map(p=>({p,size:p.len||0})),PART_LIMIT).map(x=>x.map(y=>y.p));if(!parts.length)parts.push([]);
-  const stamp=isoDate(now()),t0=now(),n=parts.length,doneParts=new Set();
-  const make=async k=>{const b=busySheet(`Teil ${k+1} von ${n} wird erstellt …`);
-    try{const list=parts[k],files=[];
-      for(let i=0;i<list.length;i++){b.set(`Teil ${k+1}/${n}: Foto ${i+1} von ${list.length} …`,i/(list.length||1));
-        const r=await dbGet('images',list[i].id),buf=r&&asBuf(r.buf);if(!buf)throw new Error('Foto nicht lesbar: '+(list[i].name||list[i].id));
-        files.push({name:`images/${list[i].id}.${extOf(list[i].type)}`,data:buf});}
-      const meta={format:'besi-backup',version:2,app:APP_VERSION,exported:t0,part:k+1,parts:n,jobs,notes,labels:LABELS,settings:S,photos:list.map(p=>({...p,file:`images/${p.id}.${extOf(p.type)}`}))};
-      const z=await buildZip([{name:'besi-backup.json',data:JSON.stringify(meta)},...files]);b.close();
-      return new File([z],`Besichtigung-Backup_${stamp}${n>1?`_Teil${k+1}von${n}`:''}.zip`,{type:'application/zip'});
-    }catch(e){b.close();throw e;}};
-  const s=openSheet(`<h3>Gesamtbackup</h3><p class="muted">${plural(jobs.length,'Auftrag','Aufträge')}, ${plural(photos.length,'Foto','Fotos')}, ca. ${fmtSize(photos.reduce((a,p)=>a+(p.len||0),0))}${n>1?` in <b>${n} Teilen</b> (je höchstens 250 MB)`:''}. Im Teilen-Menü „In Dateien sichern“ → iCloud Drive wählen.</p><div class="stack" id="pp"></div><div class="stack" style="margin-top:12px"><button class="btn" id="pX">Schließen</button></div>`,{sticky:true});
-  $('#pX',s.sheet).onclick=s.close;
-  const box=$('#pp',s.sheet);
-  for(let k=0;k<n;k++){const row=document.createElement('div');row.className='dl';
-    row.innerHTML=`<button class="btn grow ${k===0?'primary':''}" data-k="${k}">Teil ${k+1}${n>1?' von '+n:''} erstellen</button>`;box.appendChild(row);
-    let file=null;const btn=$('button',row);
-    btn.onclick=async()=>{
-      if(!file){try{file=await make(k);}catch(e){toast('Backup fehlgeschlagen: '+e.message,5000);return;}btn.textContent=`Teil ${k+1}${n>1?' von '+n:''} teilen · ${fmtSize(file.size)}`;btn.classList.add('primary');return;}
-      const ok=async()=>{doneParts.add(k);btn.innerHTML=ICON.check+` Teil ${k+1} gesichert`;btn.classList.remove('primary');const nx=box.querySelector(`[data-k="${k+1}"]`);if(nx)nx.classList.add('primary');
-        const ids=parts[k].map(p=>p.id);await tx(['photos','notes'],'readwrite',o=>{ids.forEach(id=>{const r=o.photos.get(id);r.onsuccess=()=>{if(r.result){r.result.inZip=r.result.inZip||t0;o.photos.put(r.result);}};});
-          if(k===0)notes.forEach(nt=>{const r=o.notes.get(nt.jobId);r.onsuccess=()=>{if(r.result&&(r.result.updated||0)<=t0){r.result.securedAt=t0;o.notes.put(r.result);}};});});
-        if(doneParts.size===n){await setMeta('lastBackup',t0);toast('Gesamtbackup vollständig');}};
-      if(canShareFiles([file])){try{await navigator.share({files:[file]});await ok();}catch(e){if(e.name!=='AbortError'){downloadBlob(file,file.name);await ok();}}}
-      else{downloadBlob(file,file.name);await ok();}
-    };}
-}
-async function restoreFiles(fileList){
-  const files=[...fileList];if(!files.length)return;
-  if(!await confirmSheet(`${plural(files.length,'Datei','Dateien')} einspielen? Vorhandene Aufträge und Fotos bleiben erhalten; ältere Stände werden nicht überschrieben.`,'Einspielen',false))return;
-  const b=busySheet('Backup wird eingespielt …');const res={jobs:0,photos:0,skipped:0,bad:0};
-  try{
-    for(const file of files){
-      b.set(`${file.name} wird gelesen …`,0);
-      const z=await readZip(file),mf=z['besi-backup.json']||z['besi-auftrag.json'];
-      if(!mf)throw new Error(`${file.name}: keine Sicherung dieser App`);
-      const meta=JSON.parse(await mf.blob.text());
-      if(!/^besi-(backup|auftrag)$/.test(meta.format))throw new Error('Unbekanntes Format');
-      for(const j of meta.jobs||[]){const ex=await dbGet('jobs',j.id);if(!ex||(j.updated||0)>(ex.updated||0)){await dbPut('jobs',ex?{...ex,...j}:j);if(!ex)res.jobs++;}}
-      for(const n of meta.notes||[]){const ex=await dbGet('notes',n.jobId);if(!ex||(n.updated||0)>(ex.updated||0))await dbPut('notes',n);}
-      if(meta.format==='besi-backup'){if(Array.isArray(meta.labels)&&meta.labels.length&&!(await getMeta('labels',null))){LABELS=meta.labels;await saveLabels();}
-        if(meta.settings&&!(await getMeta('settings',null))){S={...DEFAULT_SETTINGS,...meta.settings};await saveSettings();}}
-      const list=meta.photos||[];
-      for(let i=0;i<list.length;i++){const p=list[i];b.set(`${file.name}: Foto ${i+1} von ${list.length} …`,i/list.length);
-        if(await dbGet('photos',p.id)){res.skipped++;continue;}
-        const ent=z[p.file];if(!ent){res.bad++;continue;}
-        const buf=await ent.blob.arrayBuffer();
-        if((p.crc!=null&&crc32(buf)!==p.crc)||ent.method!==0){res.bad++;continue;}
-        const {file:_f,...rec}=p;
-        await tx(['photos','images'],'readwrite',o=>{o.photos.put(rec);o.images.put({id:p.id,buf,len:buf.byteLength,crc:p.crc!=null?p.crc:crc32(buf)});});
-        await verifyImage(p.id,buf.byteLength,p.crc!=null?p.crc:crc32(buf));res.photos++;}
-    }
-    b.close();
-    openSheet(`<h3>Wiederherstellung abgeschlossen</h3><div class="kv"><b>Neue Aufträge</b><span>${res.jobs}</span><b>Fotos eingespielt</b><span>${res.photos}</span><b>Schon vorhanden</b><span>${res.skipped}</span><b>Beschädigt/fehlend</b><span>${res.bad}</span></div><div class="stack"><button class="btn primary" onclick="this.closest('.overlay').remove();location.hash='#/'">Zur Startseite</button></div>`);
-  }catch(e){b.close();console.error(e);toast('Wiederherstellung fehlgeschlagen: '+e.message,6000);}
-}
-$('#inRestore').addEventListener('change',e=>{const f=[...(e.target.files||[])];e.target.value='';restoreFiles(f);});
-
-/* ---------- Speichertest und Fotoprüfung ---------- */
-async function storageTest(){
-  const len=2*1024*1024,buf=new ArrayBuffer(len),u8=new Uint8Array(buf);
-  for(let o=0;o<len;o+=65536)crypto.getRandomValues(u8.subarray(o,Math.min(len,o+65536)));
-  const crc=crc32(buf),id='__speichertest__',t=performance.now();
-  try{
-    await tx(['images'],'readwrite',o=>{o.images.put({id,buf,len,crc});});
-    const r=await tx(['images'],'readonly',o=>o.images.get(id)),b=r&&asBuf(r.buf);
-    const ok=!!b&&b.byteLength===len&&crc32(b)===crc;
-    await tx(['images'],'readwrite',o=>{o.images.delete(id);});
-    return {ok,ms:Math.round(performance.now()-t),msg:ok?'2 MB geschrieben, zurückgelesen und identisch.':'Zurückgelesene Daten weichen ab!'};
-  }catch(e){return {ok:false,ms:0,msg:'Fehler: '+(e.message||e)};}
-}
-async function checkAll(){
-  const photos=await dbAll('photos'),b=busySheet('Fotos werden geprüft …');let bad=[];
-  for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} …`,i/(photos.length||1));
-    const r=await dbGet('images',photos[i].id),buf=r&&asBuf(r.buf);if(!buf||buf.byteLength!==photos[i].len||crc32(buf)!==photos[i].crc)bad.push(photos[i]);}
-  b.close();
-  openSheet(`<h3>Fotoprüfung</h3><p>${bad.length?`<b style="color:var(--danger)">${plural(bad.length,'Foto ist','Fotos sind')} beschädigt.</b> Bitte aus Fotos oder Backup wiederherstellen.`:`Alle ${photos.length} Fotos vollständig und unverändert.`}</p><div class="stack"><button class="btn" onclick="this.closest('.overlay').remove()">OK</button></div>`);
-}
-
-/* ---------- Übernahme aus Version 1 (alte Datenbank bleibt unangetastet) ---------- */
-async function v1Available(){
-  if(await getMeta('v1Done',false))return false;
-  try{if(!indexedDB.databases)return false;const l=await indexedDB.databases();return l.some(d=>d.name===V1_DB);}catch{return false;}
-}
-function openV1(){return new Promise((res,rej)=>{const r=indexedDB.open(V1_DB);let created=false;
-  r.onupgradeneeded=e=>{if(e.oldVersion===0){created=true;try{r.transaction.abort();}catch{}}};
-  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(created?new Error('Keine Daten aus Version 1'):r.error);});}
-async function importV1(){
-  if(!await confirmSheet('Aufträge, Fotos und Notizen aus Version 1 übernehmen? Die alten Daten bleiben unverändert.','Übernehmen',false))return;
-  const b=busySheet('Daten aus Version 1 werden gelesen …');let old;
-  try{old=await openV1();}catch(e){b.close();toast(e.message);return;}
-  const all=s=>new Promise((res,rej)=>{if(!old.objectStoreNames.contains(s))return res([]);const r=old.transaction(s).objectStore(s).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
-  const one=(s,k)=>new Promise(res=>{try{const r=old.transaction(s).objectStore(s).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch{res(null);}});
-  const res={jobs:0,photos:0,thumbOnly:0,lost:0};
-  try{
-    const [jobs,photos,notes]=await Promise.all([all('jobs'),all('photos'),all('notes')]);
-    for(const j of jobs){
-      const addr=[j.title,j.address&&j.address!==j.title?j.address:'',j.ref?'Az. '+j.ref:''].filter(Boolean).join(' – ')||'Auftrag aus Version 1';
-      if(!await dbGet('jobs',j.id)){await dbPut('jobs',{id:j.id,address:addr,created:j.created||now(),updated:j.updated||now(),archived:0});res.jobs++;}
-      const ps=photos.filter(p=>p.jobId===j.id).sort(byOrder);
-      const lines=notes.filter(n=>n.jobId===j.id&&(n.text||'').trim()).sort((a,b)=>a.created-b.created).map(n=>`[${fmtDT(n.created)}] ${n.text.trim()}`);
-      ps.forEach((p,i)=>{if((p.note||'').trim())lines.push(`Foto ${i+1} (${p.name||'ohne Bezeichnung'}): ${p.note.trim()}`);});
-      if(lines.length&&!await dbGet('notes',j.id))await dbPut('notes',{jobId:j.id,text:lines.join('\n\n'),updated:now(),securedAt:0});
-      for(let i=0;i<ps.length;i++){const p=ps[i];b.set(`${addr}: Foto ${i+1} von ${ps.length} …`,i/ps.length);
-        if(await dbGet('photos',p.id))continue;
-        let buf=null,name=p.name||'';
-        try{const r=await one('blobs',p.id);if(r&&r.blob)buf=await r.blob.arrayBuffer();}catch(e){buf=null;}
-        if(!buf||!buf.byteLength){try{if(p.thumb){buf=await p.thumb.arrayBuffer();name=(name?name+' ':'')+'(nur Vorschau)';res.thumbOnly++;}}catch{buf=null;}}
-        if(!buf||!buf.byteLength){res.lost++;continue;}
-        try{await storeVerified({id:p.id,jobId:j.id,buf,type:'image/jpeg',created:p.created||now(),name});res.photos++;}catch(e){res.lost++;}
-      }
-      const now2=await photosOf(j.id);const order=ps.map(p=>p.id).filter(id=>now2.some(x=>x.id===id));if(order.length)await saveOrder([...order,...now2.filter(x=>!order.includes(x.id)).map(x=>x.id)]);
-    }
-    old.close();await setMeta('v1Done',true);b.close();
-    openSheet(`<h3>Übernahme aus Version 1</h3><div class="kv"><b>Aufträge</b><span>${res.jobs}</span><b>Fotos übernommen</b><span>${res.photos}</span><b>davon nur Vorschaubild</b><span>${res.thumbOnly}</span><b>nicht lesbar</b><span>${res.lost}</span></div><p class="small muted">Nicht lesbare Fotos waren schon in Version 1 vom Speicherfehler betroffen. Die alte Datenbank bleibt unverändert.</p><div class="stack"><button class="btn primary" onclick="this.closest('.overlay').remove();location.hash='#/';render()">OK</button></div>`);
-  }catch(e){b.close();try{old.close();}catch{}console.error(e);toast('Übernahme fehlgeschlagen: '+e.message,6000);}
-}
-
-/* =====================================================================
-   Einstellungen
-   ===================================================================== */
-async function viewSettings(){
-  setHeader({title:'Einstellungen',back:'#/'});
-  const [last,photos]=await Promise.all([getMeta('lastBackup',0),dbAll('photos')]);
-  let est={};try{est=await navigator.storage.estimate();}catch{}
-  let pers=false;try{pers=await navigator.storage.persisted();}catch{}
-  const m=$('#main');
-  m.innerHTML=`<div class="pad wide stack">
-    <section class="card"><h3>Datensicherung</h3><p class="muted" style="margin-top:0">Letztes Gesamtbackup: ${last?fmtDT(last):'noch keins'}</p>
-      <div class="stack"><button class="btn primary" id="sBk">Gesamtbackup erstellen</button><label for="inRestore" class="btn">Backup wiederherstellen</label></div>
-      <p class="small muted">Das Backup enthält alle Aufträge, Fotos (Originale), Notizen und Textbausteine. Monatlich in iCloud Drive sichern. „Wiederherstellen“ nimmt Gesamtbackups und Auftrags-ZIPs, auch mehrere auf einmal.</p></section>
-    <section class="card"><h3>Textbausteine</h3><p class="small muted" style="margin-top:0">${LABELS.filter(l=>l.t==='b').length} Bausteine in ${LABELS.filter(l=>l.t==='g').length} Bereichen.</p><a class="btn" href="#/bausteine" style="width:100%">Bausteine bearbeiten</a>
-      <label class="chk"><input type="checkbox" id="sQuick" ${S.quick?'checked':''}><span><b>Schnellmodus</b><br><span class="small muted">Tipp auf einen Baustein speichert sofort und öffnet die Kamera (spart einen Tipp). Bausteine mit „…“ öffnen weiter die Tastatur.</span></span></label></section>
-    <section class="card"><h3>Export für LORA</h3>
-      <label class="f">Größe pro Foto (KB, ca.)<input type="number" id="sTarget" inputmode="numeric" min="200" max="5000" step="50" value="${S.targetKB}"></label>
-      <label class="f">LORA-Limit pro Upload (MB)<input type="number" id="sLora" inputmode="numeric" min="5" max="2000" step="1" value="${S.loraMB}"></label>
-      <label class="chk"><input type="checkbox" id="sUml" ${S.umlaut?'checked':''}><span>Umlaute in Dateinamen ersetzen (ä → ae, ß → ss)</span></label></section>
-    <section class="card"><h3>Speicher</h3>
-      <div class="kv"><b>Fotos</b><span>${photos.length} · ${fmtSize(photos.reduce((a,p)=>a+(p.len||0),0))}</span><b>Belegt</b><span>${fmtSize(est.usage||0)}${est.quota?' von ca. '+fmtSize(est.quota):''}</span><b>Dauerhaft</b><span>${pers?'ja':'nicht bestätigt'}</span><b>Als App installiert</b><span>${isStandalone()?'ja':'nein – zum Home-Bildschirm hinzufügen'}</span></div>
-      <div class="stack"><button class="btn" id="sTest">Speichertest (2 MB)</button><div id="sTestR" class="small"></div><button class="btn" id="sCheck">Alle Fotos prüfen</button>${pers?'':'<button class="btn" id="sPers">Dauerhaften Speicher anfordern</button>'}</div></section>
-    <section class="card"><h3>App</h3><div class="kv"><b>Version</b><span>${APP_VERSION}</span><b>Adresse</b><span style="overflow-wrap:anywhere">${esc(location.origin+location.pathname)}</span></div>
-      <div class="stack"><button class="btn" id="sCode">App-Dateien sichern (ZIP)</button><button class="btn" id="sV1">Daten aus Version 1 übernehmen</button></div>
-      <p class="small muted">Alle Daten bleiben auf diesem iPhone und in deinen Sicherungen. Die App sendet nichts an Server. Die Daten hängen an der Adresse oben – sie darf sich nicht ändern.</p></section></div>`;
-  const g=id=>$(id,m);
-  g('#sBk').onclick=fullBackup;
-  g('#sQuick').onchange=async e=>{S.quick=e.target.checked;await saveSettings();toast('Gespeichert');};
-  g('#sUml').onchange=async e=>{S.umlaut=e.target.checked;await saveSettings();toast('Gespeichert');};
-  g('#sTarget').onchange=async e=>{S.targetKB=Math.min(5000,Math.max(200,Math.round(+e.target.value||1000)));e.target.value=S.targetKB;await saveSettings();toast('Gespeichert');};
-  g('#sLora').onchange=async e=>{S.loraMB=Math.min(2000,Math.max(5,Math.round(+e.target.value||50)));e.target.value=S.loraMB;await saveSettings();toast('Gespeichert');};
-  g('#sTest').onclick=async()=>{g('#sTestR').textContent='läuft …';const r=await storageTest();g('#sTestR').innerHTML=`<span class="badge ${r.ok?'ok':'warn'}">${r.ok?'bestanden':'NICHT bestanden'}</span> ${esc(r.msg)}${r.ok?' ('+r.ms+' ms)':''}`;};
-  g('#sCheck').onclick=checkAll;
-  const sp=g('#sPers');if(sp)sp.onclick=async()=>{let ok=false;try{ok=await navigator.storage.persist();}catch{}toast(ok?'Dauerhafter Speicher aktiv':'Nicht bestätigt – App zum Home-Bildschirm hinzufügen');render();};
-  g('#sCode').onclick=codeBackup;
-  g('#sV1').onclick=async()=>{let has=false;try{has=indexedDB.databases?(await indexedDB.databases()).some(d=>d.name===V1_DB):true;}catch{}if(!has){toast('Keine Daten aus Version 1 gefunden');return;}await setMeta('v1Done',false);importV1();};
-}
-const APP_FILES=['index.html','sw.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','README.md'];
-async function codeBackup(){
-  const b=busySheet('App-Dateien werden gesammelt …');const files=[];
-  try{for(const f of APP_FILES){try{const r=await fetch(f,{cache:'no-store'}).catch(()=>caches.match(f));if(r&&r.ok)files.push({name:'Besi/'+f,data:await r.arrayBuffer()});}catch{}}
-    if(!files.some(f=>f.name.endsWith('index.html')))throw new Error('index.html nicht erreichbar');
+    const files=[];
+    for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} …`,i/(photos.length+1));const r=await getFull(photos[i].id);if(r)files.push({name:names[i],blob:r});else throw new Error(`Foto ${i+1} ist im Gerätespeicher nicht lesbar`);}
+    files.push({name:'Auftrag.txt',blob:new Blob([jobText(job,photos,names,notes)],{type:'text/plain;charset=utf-8'})});
     const z=await buildZip(files);b.close();
-    deliverSheet({title:'App-Dateien',text:`Version ${APP_VERSION}, ${files.length} Dateien. In iCloud Drive sichern – damit lässt sich die App jederzeit neu veröffentlichen.`,items:[{label:'Jetzt teilen',files:[new File([z],`Besi-App_${APP_VERSION}.zip`,{type:'application/zip'})]}]});
-  }catch(e){b.close();toast('Nicht möglich: '+e.message);}
+    deliverSheet(z,`${safe(job.title)||'Auftrag'}_${isoDate(Date.now())}.zip`,'ZIP fertig – jetzt ablegen',async()=>{await markExported(job.id,t0);toast('Auftrag gesichert');render(true);},'Wähle in „Dateien“ am besten <b>iCloud Drive</b>. Danach gilt der Auftrag als gesichert.');
+  }catch(e){b.close();console.error(e);toast('Export fehlgeschlagen: '+e.message);}
 }
-
-/* ---------- Textbausteine bearbeiten ---------- */
-async function viewLabels(){
-  setHeader({title:'Textbausteine',back:'#/einstellungen'});
-  const m=$('#main');
-  const draw=()=>{
-    m.innerHTML=`<div class="pad wide"><p class="small muted" style="margin-top:0">Reihenfolge wie bei der Besichtigung. Zum Ändern oder Löschen antippen, am Griff ziehen zum Umsortieren. Bausteine mit „…“ öffnen nach dem Tipp die Tastatur zum Ergänzen (z. B. „Eingang WE“ → „Eingang WE 1. OG links“).</p>
-      <div class="row" style="margin-bottom:10px"><button class="btn grow primary" id="lAdd">+ Baustein</button><button class="btn grow" id="lGrp">+ Bereich</button></div>
-      <div class="list" id="lList">${LABELS.map((l,i)=>`<div class="item ${l.t==='g'?'grp':''}" data-i="${i}"><div class="nm" style="padding-left:8px;cursor:pointer">${esc(l.n)}${l.t==='b'&&l.x?' …':''}</div><div class="ctl"><button data-up aria-label="Nach oben">▲</button><button data-dn aria-label="Nach unten">▼</button><div class="handle" aria-label="Ziehen">${ICON.grip}</div></div></div>`).join('')}</div>
-      <div class="stack" style="margin-top:14px"><button class="btn danger" id="lReset">Startliste wiederherstellen</button></div></div>`;
-    const list=$('#lList',m);
-    const persist=async()=>{const order=$$('.item',list).map(r=>+r.dataset.i);LABELS=order.map(i=>LABELS[i]);await saveLabels();draw();};
-    enableDrag(list,'.item',persist);
-    list.addEventListener('click',async e=>{const row=e.target.closest('.item');if(!row)return;
-      if(e.target.closest('[data-up]')){if(row.previousElementSibling){list.insertBefore(row,row.previousElementSibling);persist();}return;}
-      if(e.target.closest('[data-dn]')){if(row.nextElementSibling){list.insertBefore(row.nextElementSibling,row);persist();}return;}
-      if(e.target.closest('.handle'))return;
-      const i=+row.dataset.i,l=LABELS[i];
-      const r=await promptSheet(l.t==='g'?'Bereich ändern':'Baustein ändern',l.n,{danger:'Löschen',extra:l.t==='b'?`<label class="chk"><input type="checkbox" id="pX" ${l.x?'checked':''}><span>Nach dem Tipp ergänzen (Tastatur öffnet sich)</span></label>`:''});
-      if(!r)return;
-      if(r.del){LABELS.splice(i,1);}else if(r.value){l.n=r.value;if(l.t==='b')l.x=!!$('#pX',r.sheet)?.checked;}
-      await saveLabels();draw();});
-    const add=async t=>{const r=await promptSheet(t==='g'?'Neuer Bereich':'Neuer Baustein','',{ok:'Hinzufügen',placeholder:t==='g'?'z. B. Außenanlagen':'z. B. Hobbyraum',extra:t==='b'?'<label class="chk"><input type="checkbox" id="pX"><span>Nach dem Tipp ergänzen (Tastatur öffnet sich)</span></label>':''});
-      if(!r||!r.value)return;LABELS.push(t==='g'?G(r.value):B(r.value,!!$('#pX',r.sheet)?.checked));await saveLabels();draw();toast('Am Ende angefügt – zum Umsortieren ziehen');m.scrollTop=m.scrollHeight;};
-    $('#lAdd',m).onclick=()=>add('b');$('#lGrp',m).onclick=()=>add('g');
-    $('#lReset',m).onclick=async()=>{if(!await confirmSheet('Alle Bausteine durch die Startliste ersetzen?','Ersetzen'))return;LABELS=DEFAULT_LABELS.map(l=>({...l}));await saveLabels();draw();};
-  };
+/* ====================== Abschließen ====================== */
+const CHUNK=20;
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);}
+async function closeSheet(job0){
+  let job=await dbGet('jobs',job0.id);if(!job)return;
+  const photos=(await dbByJob('photos',job.id)).sort(byOrder),notes=(await dbByJob('notes',job.id)).filter(n=>n.text.trim());
+  const names=photoFileNames(photos),un=photos.filter(p=>p.unnamed).length,folder=safe(job.title)||'Auftrag';
+  if(!photos.length&&!notes.length){
+    const s=openSheet(`<h3>Termin abschließen</h3><p>Dieser Auftrag hat noch keine Fotos und keine Notizen.</p><div class="stack">${job.archived?'<button class="btn" id="cUnarch">Aus dem Archiv zurückholen</button>':''}<button class="btn" id="cX">Schließen</button></div>`);
+    $('#cX',s.sheet).onclick=s.close;const u=$('#cUnarch',s.sheet);if(u)u.onclick=async()=>{const c=await dbGet('jobs',job.id);c.archived=false;await dbPut('jobs',c);s.close();render(true);};
+    return;
+  }
+  const files=[],zipParts=[];
+  const b=busySheet('Dateien werden vorbereitet …');
+  try{
+    for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} wird vorbereitet …`,(i+1)/(photos.length+1));const r=await getFull(photos[i].id);if(!r)throw new Error(`Foto ${i+1} ist im Gerätespeicher nicht lesbar`);files.push(new File([r],names[i],{type:'image/jpeg'}));zipParts.push({name:names[i],blob:r});}
+    if(notes.length)zipParts.push({name:'Notizen.txt',blob:new Blob([jobText(job,photos,names,notes)],{type:'text/plain;charset=utf-8'})});
+    b.set('ZIP wird erstellt …',1);
+  }catch(e){b.close();toast('Vorbereiten fehlgeschlagen: '+e.message);return;}
+  const zipBlob=await buildZip(zipParts),zipName=folder+'.zip',zipFile=new File([zipBlob],zipName,{type:'application/zip'});
+  b.close();
+  const chunks=[];for(let i=0;i<files.length;i+=CHUNK)chunks.push(files.slice(i,i+CHUNK));
+  const prog=(job.closeProg&&job.closeProg.rev===job.updated&&'dl' in job.closeProg)?job.closeProg:{rev:job.updated,ph:[],dl:false};
+  const shareOk=f=>!!(navigator.share&&navigator.canShare&&navigator.canShare({files:f}));
+  const phDone=()=>prog.ph.length>=chunks.length;
+  const doneAll=()=>phDone()&&prog.dl;
+  let fb='';            // Rückmeldung des letzten Schritts
+  const s=openSheet('<div id="cs"></div>',{onClose:()=>render(true)});
+  async function persist(){
+    const cur=await dbGet('jobs',job.id);cur.closeProg=prog;
+    if(doneAll()&&!(cur.lastExport>=cur.updated))cur.lastExport=Date.now();
+    await dbPut('jobs',cur);job=cur;
+  }
+  function nextAction(){
+    if(!phDone()){const c=chunks.findIndex((_,i)=>!prog.ph.includes(i));return {k:'ph',c,label:chunks.length>1?`Fotos ${c*CHUNK+1}–${c*CHUNK+chunks[c].length} in Mediathek sichern`:`${files.length} Foto${files.length>1?'s':''} in Mediathek sichern`};}
+    if(!prog.dl)return {k:'dl',label:'ZIP in Dateien sichern'};
+    return job.archived?null:{k:'arch',label:'Nach dem LORA-Upload archivieren'};
+  }
+  const row=(state,title,sub)=>`<div class="crow ${state}"><div class="num">${state==='done'?'✓':state==='warn'?'!':''}</div><div class="sb"><b>${title}</b>${sub?`<div class="small muted">${sub}</div>`:''}</div></div>`;
+  function draw(){
+    const na=nextAction();
+    let h=`<h3>Termin abschließen</h3><p class="muted small" style="margin-top:0">${esc(job.title)}</p><div class="crows">`;
+    if(photos.length)h+=un?row('warn',`${un} Foto${un>1?'s':''} ohne Bezeichnung`,'Werden als „Foto“ exportiert. <button class="linkbtn" id="cName">Jetzt benennen</button>'):row('done',`Alle ${photos.length} Fotos benannt`);
+    if(photos.length)h+=row(phDone()?'done':'',`In Mediathek sichern`,phDone()?'Kopie in der Fotos-App':`Im Teilen-Menü „${files.length>1?'Bilder':'Bild'} sichern“ wählen`+(chunks.length>1?` · in ${chunks.length} Paketen`:''));
+    h+=row(prog.dl?'done':'',`ZIP in Dateien sichern`,prog.dl?`„${esc(zipName)}“`:`„${esc(zipName)}“ (${fmtSize(zipBlob.size)}) – im Teilen-Menü „In Dateien sichern“ → Downloads → „Sichern“`);
+    h+=`</div>`;
+    if(fb)h+=`<div class="fb">${fb}</div>`;
+    if(doneAll())h+=`<details class="howto"${job.archived?'':' open'}><summary>So lädst du die Fotos in LORA hoch</summary><ol><li>In der App „Dateien“ › Downloads einmal auf „${esc(zipName)}“ tippen – es entsteht der Ordner „${esc(folder)}“.</li><li>LORA in Safari öffnen und den Auftrag aufrufen.</li><li>Beim Foto-Upload „Datei auswählen“ tippen, nicht „Fotomediathek“ – sonst fehlen die Bezeichnungen.</li><li>Downloads › „${esc(folder)}“ öffnen, oben „Auswählen“, alle Fotos markieren, „Öffnen“. Die Reihenfolge stimmt durch die Nummern.</li></ol></details>`;
+    h+=`<div class="stack">${na?`<button class="btn primary big" id="cGo">${esc(na.label)}</button>`:''}${job.archived?'<button class="btn" id="cUnarch">Aus dem Archiv zurückholen</button>':''}<button class="btn" id="cX">${doneAll()?'Fertig':'Später weitermachen'}</button></div>
+      <details class="more"><summary>Weitere Optionen</summary><div class="stack"><button class="btn" id="cDlAgain">ZIP erneut in Dateien sichern</button><button class="btn" id="cShareZip">ZIP als Browser-Download</button>${photos.length?'<button class="btn" id="cPhAgain">Erneut in Mediathek sichern</button>':''}</div></details>`;
+    const c=$('#cs',s.sheet);c.innerHTML=h;
+    const g=id=>$(id,c);
+    if(g('#cName'))g('#cName').onclick=()=>{s.el.remove();editPhotos(photos,photos.findIndex(p=>p.unnamed));};
+    g('#cX').onclick=s.close;
+    if(g('#cGo'))g('#cGo').onclick=()=>run(na);
+    g('#cDlAgain').onclick=()=>run({k:'dl'});
+    g('#cShareZip').onclick=()=>{downloadBlob(zipFile,zipName);toast('Download gestartet – funktioniert nur im Browser, nicht in der installierten App');};
+    if(g('#cPhAgain'))g('#cPhAgain').onclick=()=>{prog.ph=[];draw();};
+    if(g('#cUnarch'))g('#cUnarch').onclick=async()=>{const cur=await dbGet('jobs',job.id);cur.archived=false;await dbPut('jobs',cur);s.close();toast('Zurückgeholt');};
+  }
+  function shareFail(e){
+    if(e&&e.name==='AbortError'){toast('Abgebrochen – nichts gesichert');return;}
+    fb=`<b>⚠ Sichern fehlgeschlagen.</b><div class="small muted">Meldung: ${esc((e&&e.name)||'Fehler')} – ${esc((e&&e.message)||'unbekannt')}. Bitte Screenshot an Claude schicken.</div>`;draw();
+  }
+  function run(na){
+    if(na.k==='ph'){
+      const fl=chunks[na.c];
+      const ok=async()=>{if(!prog.ph.includes(na.c))prog.ph.push(na.c);await persist();
+        fb=`<span class="big">✓</span><b>${fl.length} Foto${fl.length>1?'s':''} in der Mediathek gesichert.</b><div class="small muted">Zu finden in der Fotos-App unter „Zuletzt hinzugefügt“.</div>`;toast(`✓ ${fl.length} Foto${fl.length>1?'s':''} gesichert`);draw();};
+      if(!shareOk(fl)){toast('Sichern in Fotos ist hier nicht verfügbar');return;}
+      navigator.share({files:fl}).then(ok).catch(e=>shareFail(e));
+    }else if(na.k==='dl'){
+      if(!shareOk([zipFile])){fb=`<b>⚠ Teilen von Dateien ist hier nicht verfügbar.</b><div class="small muted">Unter „Weitere Optionen“ den Browser-Download versuchen.</div>`;draw();return;}
+      navigator.share({files:[zipFile]}).then(async()=>{prog.dl=true;await persist();
+        fb=`<span class="big">✓</span><b>„${esc(zipName)}“ gesichert.</b><div class="small muted">In „Dateien“ › Downloads einmal auf die ZIP tippen – dann entsteht der Ordner „${esc(folder)}“.</div>`;
+        toast('✓ ZIP gesichert');draw();}).catch(e=>shareFail(e));
+    }else if(na.k==='arch'){
+      (async()=>{const cur=await dbGet('jobs',job.id);cur.archived=true;cur.archivedAt=Date.now();await dbPut('jobs',cur);s.el.remove();toast('✓ Archiviert');location.hash='#/';})();
+    }
+  }
   draw();
 }
 
-/* =====================================================================
-   Start
-   ===================================================================== */
-window.addEventListener('pagehide',()=>{flushNote();});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNote();});
-window.addEventListener('error',e=>console.error(e.error||e.message));
-window.addEventListener('unhandledrejection',e=>console.error(e.reason));
-function registerSW(){
-  if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http'))return;
-  const had=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-    const upd=()=>{if(navigator.onLine!==false)reg.update().catch(()=>{});};upd();
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')upd();});
-  }).catch(e=>console.warn('SW',e));
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;updateReady=true;toast('Neue Version geladen – wird beim nächsten Start aktiv',4000);});
+/* ====================== Backup ====================== */
+async function buildBackup(progress){
+  const jobs=await dbAll('jobs'),photos=await dbAll('photos'),notes=await dbAll('notes'),labels=await getLabels();
+  const meta={format:'besichtigung-backup',version:1,exported:Date.now(),jobs,notes,labels,photos:photos.map(({thumb,...r})=>r)};
+  const files=[{name:'data.json',blob:new Blob([JSON.stringify(meta)],{type:'application/json'})}];
+  for(let i=0;i<photos.length;i++){progress&&progress(i+1,photos.length);const r=await getFull(photos[i].id);if(!r)throw new Error(`Foto ${i+1} ist im Gerätespeicher nicht lesbar`);files.push({name:`photos/${photos[i].id}.jpg`,blob:r});}
+  return buildZip(files);
 }
+async function restoreBackup(file,progress){
+  const z=await readZip(file);
+  if(!z['data.json'])throw new Error('data.json fehlt – kein Backup dieser App');
+  const meta=JSON.parse(await z['data.json'].text());
+  if(meta.format!=='besichtigung-backup')throw new Error('Unbekanntes Backup-Format');
+  for(const j of meta.jobs||[])await dbPut('jobs',j);
+  for(const n of meta.notes||[])await dbPut('notes',n);
+  const list=meta.photos||[];let k=0;
+  for(const r of list){
+    progress&&progress(++k,list.length);
+    const part=z[`photos/${r.id}.jpg`];if(!part)continue;
+    const buf=await part.arrayBuffer();
+    const thumb=await (await makeThumb(new Blob([buf],{type:'image/jpeg'}))).arrayBuffer();
+    await storePhoto({...r,thumb},buf);
+  }
+  const cur=await getLabels();const add=(meta.labels||[]).filter(l=>!cur.includes(l));
+  if(add.length)await setMeta('labels',[...cur,...add]);
+  return {jobs:(meta.jobs||[]).length,photos:list.length};
+}
+
+/* ====================== Einstellungen ====================== */
+async function viewSettings(){
+  hideJobChrome();setHeader({title:'Einstellungen',back:'#/'});
+  const labels=await getLabels(),last=await getMeta('lastBackup',0);
+  let est={};try{est=await navigator.storage.estimate();}catch{}
+  let pers=false;try{pers=await navigator.storage.persisted();}catch{}
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  const m=$('#main');
+  m.innerHTML=`<div class="pad stackL">
+    <section class="card"><h3>Datensicherung</h3><p class="muted" style="margin-top:0">Letztes Backup: ${last?fmtDT(last):'noch nie'}</p>
+      <div class="stack" style="margin-top:0"><button class="btn primary" id="sBk">Gesamtbackup erstellen</button><button class="btn" id="sRs">Backup wiederherstellen</button></div>
+      <p class="small muted">Das Backup (ZIP) enthält alle Aufträge, Fotos und Notizen. Bitte regelmäßig in „Dateien“/iCloud ablegen.</p></section>
+    <section class="card"><h3>Textbausteine</h3><p class="small muted" style="margin-top:0">Am Griff ≡ ziehen zum Sortieren, Namen antippen zum Ändern.</p>
+      <div class="addrow"><input id="sLN" placeholder="Neuer Baustein" enterkeyhint="done" autocomplete="off" autocapitalize="sentences"><button class="btn" id="sLA">Hinzufügen</button></div>
+      <div class="lablist" id="sLL"></div>
+      <div class="stack" style="margin-top:8px"><button class="btn" id="sLabD">Standardliste laden</button></div></section>
+    <section class="card"><h3>Speicher</h3><p style="margin-top:0">Belegt: ${fmtSize(est.usage||0)}${est.quota?' von ca. '+fmtSize(est.quota):''}</p>
+      <p>Dauerhafter Speicher: <b>${pers?'aktiv':'nicht bestätigt'}</b></p><p>Als App installiert: <b>${standalone?'ja':'nein'}</b></p>
+      <div class="stack" style="margin-top:8px"><button class="btn" id="sPers">Dauerhaften Speicher anfordern</button><button class="btn" id="sTest">Speichertest durchführen</button></div></section>
+    <section class="card"><h3>Info</h3><p class="small muted" style="margin:0">Besichtigung ${APP_VERSION}. Alle Daten bleiben auf diesem Gerät. Es werden keine Daten an Server gesendet.</p></section></div>`;
+  const g=id=>$(id,m);
+  g('#sBk').onclick=async()=>{
+    const b=busySheet('Backup wird erstellt …');
+    try{const z=await buildBackup((i,n)=>b.set(`Foto ${i} von ${n} …`,i/(n+1)));b.close();
+      deliverSheet(z,`Besichtigung-Backup_${isoDate(Date.now())}.zip`,'Backup fertig',async()=>{await setMeta('lastBackup',Date.now());render(true);});
+    }catch(e){b.close();toast('Backup fehlgeschlagen: '+e.message);}
+  };
+  g('#sRs').onclick=()=>$('#inRestore').click();
+  g('#sLabD').onclick=async()=>{if(await confirmSheet('Deine Bausteinliste durch die Standardliste ersetzen?','Ersetzen',false)){await setMeta('labels',DEFAULT_LABELS);toast('Standardliste geladen');render(true);}};
+  let labs=[...labels];const LL=g('#sLL');
+  const drawL=()=>{LL.innerHTML=labs.map((l,i)=>`<div class="lrow" data-i="${i}"><span class="handle" aria-label="Ziehen">≡</span><button class="lname">${esc(l)}</button><button class="ldel" aria-label="${esc(l)} löschen">✕</button></div>`).join('')||'<div class="muted small" style="padding:8px">Keine Bausteine.</div>';};
+  const saveL=()=>setMeta('labels',labs);
+  drawL();
+  const addL=async()=>{const v=g('#sLN').value.trim();if(!v)return;if(labs.includes(v)){toast('Diesen Baustein gibt es schon');return;}labs.unshift(v);g('#sLN').value='';drawL();await saveL();toast('Hinzugefügt');};
+  g('#sLA').onclick=addL;g('#sLN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addL();}});
+  LL.addEventListener('click',async e=>{
+    const row=e.target.closest('.lrow');if(!row)return;const i=+row.dataset.i;
+    if(e.target.closest('.ldel')){const l=labs[i];labs.splice(i,1);drawL();await saveL();toast(`„${l}“ gelöscht`);}
+    else if(e.target.closest('.lname')){const v=await promptSheet('Baustein ändern',labs[i]);if(v&&v!==labs[i]){labs[i]=v;drawL();await saveL();}}
+  });
+  LL.addEventListener('pointerdown',e=>{
+    const hd=e.target.closest('.handle');if(!hd)return;
+    const row=hd.closest('.lrow'),pid=e.pointerId;e.preventDefault();row.classList.add('drag');
+    const mainEl=$('#main');
+    const move=ev=>{
+      if(ev.pointerId!==pid)return;ev.preventDefault();
+      const y=ev.clientY;let placed=false;
+      for(const r of [...LL.children]){if(r===row)continue;const bx=r.getBoundingClientRect();if(y<bx.top+bx.height/2){LL.insertBefore(row,r);placed=true;break;}}
+      if(!placed)LL.appendChild(row);
+      const mb=mainEl.getBoundingClientRect();if(y<mb.top+70)mainEl.scrollTop-=12;else if(y>mb.bottom-70)mainEl.scrollTop+=12;
+    };
+    const up=async ev=>{if(ev.pointerId!==pid)return;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);row.classList.remove('drag');
+      labs=[...LL.children].map(r=>labs[+r.dataset.i]);drawL();await saveL();};
+    window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  });
+  g('#sTest').onclick=async()=>{
+    let msg,ok=false;
+    try{
+      const u=new Uint8Array(2*1024*1024);for(let i=0;i<u.length;i++)u[i]=i%251;
+      await dbTx(['blobs'],t=>t.blobs.put({id:'__test__',data:u.buffer}));
+      const r=await dbGet('blobs','__test__');await dbDel('blobs','__test__');
+      ok=!!(r&&r.data&&r.data.byteLength===u.length&&new Uint8Array(r.data)[1000]===1000%251);
+      msg=ok?'Foto-Speicher funktioniert: 2 MB geschrieben und korrekt wieder gelesen.':'Der Speicher liefert fehlerhafte Daten zurück. Bitte diese App NICHT für echte Fotos nutzen.';
+    }catch(e){msg='Speichertest fehlgeschlagen: '+e.message+'. Bitte diese App NICHT für echte Fotos nutzen.';}
+    const sh=openSheet(`<h3>${ok?'✓ Speichertest bestanden':'⚠ Speichertest fehlgeschlagen'}</h3><p>${esc(msg)}</p><div class="stack"><button class="btn primary" id="tX">OK</button></div>`);
+    $('#tX',sh.sheet).onclick=sh.close;
+  };
+  g('#sPers').onclick=async()=>{try{const ok=await navigator.storage.persist();toast(ok?'Dauerhafter Speicher aktiv':'Vom System nicht bestätigt – App zum Home-Bildschirm hinzufügen');}catch{toast('Nicht unterstützt');}render(true);};
+}
+$('#inRestore').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!await confirmSheet('Backup einspielen? Vorhandene Einträge mit gleicher ID werden überschrieben, alles andere bleibt erhalten.','Einspielen',false))return;
+  const b=busySheet('Backup wird eingespielt …');
+  try{const r=await restoreBackup(f,(i,n)=>b.set(`Foto ${i} von ${n} …`,i/(n+1)));b.close();toast(`Fertig: ${r.jobs} Aufträge, ${r.photos} Fotos`);render();}
+  catch(err){b.close();toast('Wiederherstellung fehlgeschlagen: '+err.message);}
+});
+
+/* ====================== Start ====================== */
+window.addEventListener('error',e=>console.error(e.error||e.message));
 (async()=>{
   try{
-    await ensureDB();await loadPrefs();
-    try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist();}catch{}
-    registerSW();
-    if(!location.hash||location.hash==='#'||location.hash==='#/'){
-      const lj=await getMeta('lastJob',null);
-      if(lj&&now()-lj.at<6*3600e3){const j=await dbGet('jobs',lj.id);if(j&&!j.archived){history.replaceState(null,'','#/');location.hash='#/a/'+encodeURIComponent(j.id);return;}}
-    }
+    db=await openDB();
+    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch{}
+    if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
     await render();
   }catch(e){
-    console.error(e);
-    $('#main').innerHTML=`<div class="pad"><div class="card"><h3>Speicher nicht verfügbar</h3><p>Die lokale Datenbank lässt sich nicht öffnen (${esc(e.message||e)}).</p><p>Bitte App schließen und neu öffnen. Nicht im privaten Safari-Modus verwenden.</p><button class="btn primary" onclick="location.reload()">Neu laden</button></div></div>`;
+    $('#main').innerHTML=`<div class="pad"><div class="card"><h3>Speicher nicht verfügbar</h3><p>Die lokale Datenbank konnte nicht geöffnet werden (${esc(e.message)}). Bitte die App nicht im privaten Modus öffnen.</p></div></div>`;
   }
 })();
-/* Für Tests und Fehlersuche */
-window.BESI={tx,dbGet,dbAll,crc32,buildZip,readZip,numberedNames,splitPackages,encodeTarget,storageTest,jobState,safeName,get S(){return S;},get LABELS(){return LABELS;},failed,APP_VERSION};
 </script>
 </body>
 </html>
