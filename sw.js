@@ -1,6 +1,6 @@
 // Service Worker: legt die App beim ersten Laden vollständig im Cache ab,
 // danach startet sie auch ohne Internet. Bei Änderungen CACHE-Version erhöhen.
-const CACHE = 'besichtigung-v1.8.0';
+const CACHE = 'besichtigung-v1.12.2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
