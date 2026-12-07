@@ -1,4 +1,4 @@
-# Besichtigung – lokale Foto-App (PWA), Version 1.12.2
+# Besichtigung – lokale Foto-App (PWA), Version 1.14.0
 
 Aufträge anlegen → Fotos aufnehmen und benennen → per Ziehen sortieren → Notizen und Bericht → Termin abschließen → in LORA hochladen.
 Alle Daten bleiben auf dem iPhone. Es werden keine Daten an Server gesendet.
@@ -30,13 +30,15 @@ Alle Daten bleiben auf dem iPhone. Es werden keine Daten an Server gesendet.
 - **Textbausteine:** Einstellungen → hinzufügen, antippen zum Umbenennen, ✕ löschen, am Griff ≡ sortieren.
 
 ## Termin abschließen (oben rechts „Abschließen“)
+Drei feste Knöpfe, beliebige Reihenfolge, jeder lässt sich wiederholen (✓ = erledigt). Schließen mit ✕ oben rechts.
 1. In Mediathek sichern – alle Fotos auf einmal, Teilen-Menü „Bilder sichern“.
 2. ZIP in Dateien sichern – Teilen-Menü „In Dateien sichern“ → Downloads.
    Die ZIP heißt wie der Auftrag; einmal antippen → gleichnamiger Ordner mit `01_Bezeichnung.jpg` … und `Notizen.txt`.
 3. LORA in Safari → Auftrag → Foto-Upload → **„Datei auswählen“** (nicht „Fotomediathek“) → Downloads › Ordner → alle markieren.
 4. Danach „Archivieren“.
-- Zusätzlich: „Per Mail senden“ öffnet das Teilen-Menü mit der ZIP (Betreff „Besichtigung <Adresse> – <Datum>“).
+- Zusätzlich: „Per Mail senden“ öffnet das Teilen-Menü mit der ZIP (Betreff = Name des Auftrags).
   Zählt nicht als Sicherung.
+- `Besichtigungsprotokoll.pdf` in der ZIP und in der Mail: Seite 1 mit Bericht (A Gebäude, B Ausstattung, C Modernisierungen, D Restarbeiten – nur ausgefüllte Angaben) und E Notizen, danach Fotoübersicht mit Vorschaubildern und den Nummern der Dateinamen. Wird ohne Internet direkt auf dem iPhone erzeugt.
 - `Notizen.txt` in der ZIP: oben der Bericht (nur ausgefüllte Angaben), dann die Notizen, darunter die Fotoliste.
 
 ## Datensicherheit

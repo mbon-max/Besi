@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -363,6 +363,17 @@ nav#tabs a.on,.wseg a.on{background:transparent}
 #main.tabsw>.pad,#main.tabsw #colNB{animation:tabIn .24s ease-out}
 @keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tind{transition:none}#main.tabsw>.pad,#main.tabsw #colNB{animation:none}}
+*{touch-action:manipulation}
+.csHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px -6px 0 0}
+.csHead h3{margin:0}
+.csX{color:var(--muted)}
+.acts{margin-top:14px}
+.btn.act{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;padding:10px 14px}
+.act .aL{display:inline-flex;align-items:center;gap:8px;font-size:17px}
+.act .aS{font-size:12.5px;font-weight:500;opacity:.75;line-height:1.3}
+.btn.act.primary .aS{opacity:.85}
+.btn.act.done{background:var(--soft);color:var(--accent);border-color:transparent;box-shadow:none}
+body:has(#modal .overlay) #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 12px)}
 </style>
 </head>
 <body>
@@ -382,7 +393,7 @@ nav#tabs a.on,.wseg a.on{background:transparent}
 <script>
 'use strict';
 /* ====================== Grundlagen ====================== */
-const APP_VERSION='1.12.2';
+const APP_VERSION='1.14.0';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
@@ -530,10 +541,10 @@ const REPORT=[
   {k:'art',t:'Gebäudeart',ty:'one',o:['EFH','ZFH','DHH','RMH','REH','WGH','MFH','ETW'],units:{MFH:['we'],WGH:['we','ge']}},
   {k:'keller',t:'Keller',ty:'one',o:['voll unterkellert','teilweise','nicht unterkellert'],part:'teilweise'},
   {k:'og',t:'Obergeschosse',ty:'og'},
-  {k:'dg',t:'Dachgeschoss',ty:'one',o:['ausgebaut','teilweise','nicht ausgebaut'],part:'teilweise'},
+  {k:'dg',t:'Dachgeschoss',ty:'one',o:['voll ausgebaut','teilweise','nicht ausgebaut'],part:'teilweise'},
   {k:'dach',t:'Dachform',ty:'one',o:['Satteldach','Walmdach','Krüppelwalmdach','Pultdach','Flachdach','Mansarddach']},
   {k:'fassade',t:'Fassade',ty:'many',o:['Putz','Klinker','Holz','Faserzement']},
-  {k:'daemm',t:'Dämmung',ty:'one',o:['gedämmt','teilweise','ungedämmt'],part:'teilweise'},
+  {k:'daemm',t:'Dämmung',ty:'one',o:['vollständig gedämmt','teilweise','ungedämmt'],part:'teilweise'},
   {k:'fenster',t:'Fenster',ty:'many',o:['Kunststoff','Holz','Metall']},
   {k:'glas',t:'Verglasung',ty:'many',o:['1-fach','2-fach','3-fach']},
   {k:'laeden',t:'Läden',ty:'many',o:['Rollläden','Klappläden']},
@@ -554,7 +565,10 @@ const REPORT=[
 const UNITS={we:['Wohneinheiten','Wohneinheit','Wohneinheiten'],ge:['Geschäftseinheiten','Geschäftseinheit','Geschäftseinheiten']};
 const RIDX={};REPORT.forEach(s=>s.items.forEach(it=>RIDX[it.k]=it));
 const repKey=id=>'rep:'+id;
-const getReport=id=>dbGet('meta',repKey(id));
+const REP_ALIAS={dg:{'ausgebaut':'voll ausgebaut'},daemm:{'gedämmt':'vollständig gedämmt'}};
+async function getReport(id){const r=await dbGet('meta',repKey(id));
+  if(r&&r.v)for(const k in REP_ALIAS){const m=REP_ALIAS[k][r.v[k]];if(m)r.v[k]=m;}
+  return r;}
 const itemShown=(it,v)=>!it.when||v[it.when[0]]===it.when[1];
 function itemVal(it,v){const x=v[it.k];
   if(it.ty==='one'){if(!x)return '';const p=it.part&&x===it.part&&v[it.k+'P'];
@@ -612,14 +626,23 @@ async function renderReport(job,r,m){
       if(ne){ne.querySelectorAll('.mrow').forEach(x=>{if(!had.has(x.dataset.g))x.classList.add('in');});const sb=ne.querySelector('.sub');if(sb&&!hadSub)sb.classList.add('in');}}
     Object.values(RIDX).forEach(d=>{if(d.when&&d.when[0]===it.k){const e2=$(`.ri[data-k="${d.k}"]`,root);if(e2)e2.outerHTML=riHTML(d,v);}});
   };
+  let dirty=false,running=false,lastFilled=repFilled(r);
+  const flush=async()=>{
+    while(dirty){dirty=false;
+      const copy=JSON.parse(JSON.stringify(r)),filled=repFilled(copy);
+      try{if(filled)await dbPut('meta',copy);else await dbDel('meta',copy.key);
+        if(!dirty)await touchJob(job.id);
+        stEl.textContent='Gespeichert '+fmtDT(copy.updated);}
+      catch(e){stEl.textContent='⚠ Speichern fehlgeschlagen: '+e.message;toast('⚠ Bericht nicht gespeichert: '+e.message);}
+    }
+    running=false;
+  };
   const save=()=>{
-    r.updated=Date.now();const copy=JSON.parse(JSON.stringify(r)),filled=repFilled(copy);
-    reportChain=reportChain.then(async()=>{
-      if(filled)await dbPut('meta',copy);else await dbDel('meta',copy.key);
-      await touchJob(job.id);stEl.textContent='Gespeichert '+fmtDT(copy.updated);
-    }).catch(e=>{stEl.textContent='⚠ Speichern fehlgeschlagen: '+e.message;toast('⚠ Bericht nicht gespeichert: '+e.message);});
+    r.updated=Date.now();dirty=true;
+    if(!running){running=true;reportChain=reportChain.then(flush);}
     markDirtyUI();
-    const t=document.querySelector('#tabs a[data-t="report"],.wseg a[data-t="report"]');if(t)t.textContent='Bericht'+(filled?' ✓':'');
+    const filled=repFilled(r);
+    if(filled!==lastFilled){lastFilled=filled;const t=document.querySelector('#tabs a[data-t="report"],.wseg a[data-t="report"]');if(t)t.textContent='Bericht'+(filled?' ✓':'');}
     return reportChain;
   };
   root.addEventListener('click',e=>{
@@ -808,6 +831,7 @@ function deliverSheet(blob,filename,title,onUsed,hint){
 
 /* ====================== Router ====================== */
 let renderChain=Promise.resolve(),pendingNoteSave=null;
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 const newIds=new Set();
 $('#main').addEventListener('scroll',()=>{const h=$('#hdr');if(h.classList.contains('big'))h.classList.toggle('sc',$('#main').scrollTop>34);},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&pendingNoteSave)pendingNoteSave();});
@@ -882,7 +906,9 @@ async function viewArchive(){
   wireSwipe($('#main'),i=>askDeleteJob(list[i]),i=>deleteJob(list[i].j.id));
   loadCovers(list,$('#main'));
 }
+let gridWinAC=null;
 function wireGridDrag(grid,onDrop,onMenu){
+  try{if(gridWinAC)gridWinAC.abort();}catch{}gridWinAC=typeof AbortController!=='undefined'?new AbortController():null;const wo=gridWinAC?{signal:gridWinAC.signal}:undefined;
   let timer=null,drag=null,sx=0,sy=0,lx=0,ly=0,st0=0,suppress=false,mouseDown=false,raf=0;
   const tiles=()=>[...grid.querySelectorAll('.tile')];
   const main=$('#main');
@@ -937,8 +963,8 @@ function wireGridDrag(grid,onDrop,onMenu){
   grid.addEventListener('contextmenu',e=>e.preventDefault());
   // Maus (Mac/PC)
   grid.addEventListener('mousedown',e=>{if(e.button===0&&arm(e,e.clientX,e.clientY))mouseDown=true;});
-  window.addEventListener('mousemove',e=>{if(!mouseDown)return;if(drag)move(e.clientX,e.clientY);else if(timer&&far(e.clientX,e.clientY)){clearTimeout(timer);timer=null;}});
-  window.addEventListener('mouseup',()=>{if(mouseDown)end();});
+  window.addEventListener('mousemove',e=>{if(!mouseDown)return;if(drag)move(e.clientX,e.clientY);else if(timer&&far(e.clientX,e.clientY)){clearTimeout(timer);timer=null;}},wo);
+  window.addEventListener('mouseup',()=>{if(mouseDown)end();},wo);
   grid.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();}},true);
 }
 function wireSwipe(root,ask,doDelete){
@@ -1271,10 +1297,164 @@ async function zipExport(job){
     const files=[];
     for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} …`,i/(photos.length+1));const r=await getFull(photos[i].id);if(r)files.push({name:names[i],blob:r});else throw new Error(`Foto ${i+1} ist im Gerätespeicher nicht lesbar`);}
     files.push({name:'Auftrag.txt',blob:new Blob([jobText(job,photos,names,notes,report)],{type:'text/plain;charset=utf-8'})});
+    try{files.push({name:'Besichtigungsprotokoll.pdf',blob:await buildProtocolPdf(job,photos,names,notes.filter(n=>n.text.trim()),report)});}catch(e){console.error(e);}
     const z=await buildZip(files);b.close();
     deliverSheet(z,`${safe(job.title)||'Auftrag'}_${isoDate(Date.now())}.zip`,'ZIP fertig – jetzt ablegen',async()=>{await markExported(job.id,t0);toast('Auftrag gesichert');render(true);},'Wähle in „Dateien“ am besten <b>iCloud Drive</b>. Danach gilt der Auftrag als gesichert.');
   }catch(e){b.close();console.error(e);toast('Export fehlgeschlagen: '+e.message);}
 }
+/* ====================== PDF-Protokoll (eigener Erzeuger, ohne Bibliothek) ====================== */
+const AFM_H=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 0, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 0, 611, 0, 0, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 0, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500],AFM_B=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 0, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 0, 611, 0, 0, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 0, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+const PDF_MAP={'€':128,'‚':130,'„':132,'…':133,'‰':137,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153};
+const PDF_SUB={'→':'->','←':'<-','✓':'x','✔':'x','≈':'ca. ','−':'-',' ':' ','\t':'  ',' ':' ',' ':' '};
+function winAnsi(str){let o='';
+  for(const ch of String(str??'')){const c=ch.codePointAt(0);
+    if(PDF_SUB[ch]!=null){o+=PDF_SUB[ch];continue;}
+    if(c===10){o+='\n';continue;}
+    if((c>=32&&c<=126)||(c>=128&&c<=255)){o+=ch;continue;}
+    if(PDF_MAP[ch]){o+=String.fromCharCode(PDF_MAP[ch]);continue;}
+    const b=ch.normalize('NFD')[0];if(b!==ch&&b.codePointAt(0)<=255){o+=b;continue;}
+  }
+  return o;}
+const pdfTW=(s,size,bold)=>{const t=bold?AFM_B:AFM_H;let w=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);w+=(c>=32&&c<=255?t[c-32]:500)||500;}return w*size/1000;};
+function pdfWrap(s,size,bold,maxW){
+  const out=[];
+  for(const para of winAnsi(s).split('\n')){
+    if(!para.trim()){out.push('');continue;}
+    let line='';
+    for(const word of para.split(/ +/)){
+      let w=word;
+      const cand=line?line+' '+w:w;
+      if(pdfTW(cand,size,bold)<=maxW){line=cand;continue;}
+      if(line){out.push(line);line='';}
+      while(pdfTW(w,size,bold)>maxW){let k=w.length-1;while(k>1&&pdfTW(w.slice(0,k),size,bold)>maxW)k--;out.push(w.slice(0,k));w=w.slice(k);}
+      line=w;
+    }
+    out.push(line);
+  }
+  while(out.length&&out[out.length-1]==='')out.pop();
+  return out;}
+const pdfStr=s=>'('+s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/\r/g,'')+')';
+function jpegInfo(u8){
+  if(u8[0]!==0xFF||u8[1]!==0xD8)return null;let i=2;
+  while(i+9<u8.length){
+    if(u8[i]!==0xFF){i++;continue;}
+    const m=u8[i+1];
+    if(m===0xFF){i++;continue;}
+    if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue;}
+    const len=(u8[i+2]<<8)|u8[i+3];
+    if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return {h:(u8[i+5]<<8)|u8[i+6],w:(u8[i+7]<<8)|u8[i+8],c:u8[i+9]};
+    i+=2+len;
+  }
+  return null;}
+const PW=595.28,PH=841.89;
+const PC={acc:[0.059,0.463,0.431],txt:[0.122,0.161,0.2],mut:[0.42,0.447,0.502],line:[0.898,0.906,0.922],nbg:[0.953,0.965,0.965],ph:[0.93,0.94,0.94]};
+const f3=n=>(Math.round(n*100)/100).toString();
+const rgb=(c,stroke)=>c.map(f3).join(' ')+(stroke?' RG':' rg');
+function pdfRound(x,yTop,w,h,r){const y0=PH-(yTop+h),k=0.5523*r;
+  return `${f3(x+r)} ${f3(y0)} m ${f3(x+w-r)} ${f3(y0)} l ${f3(x+w-r+k)} ${f3(y0)} ${f3(x+w)} ${f3(y0+r-k)} ${f3(x+w)} ${f3(y0+r)} c ${f3(x+w)} ${f3(y0+h-r)} l ${f3(x+w)} ${f3(y0+h-r+k)} ${f3(x+w-r+k)} ${f3(y0+h)} ${f3(x+w-r)} ${f3(y0+h)} c ${f3(x+r)} ${f3(y0+h)} l ${f3(x+r-k)} ${f3(y0+h)} ${f3(x)} ${f3(y0+h-r+k)} ${f3(x)} ${f3(y0+h-r)} c ${f3(x)} ${f3(y0+r)} l ${f3(x)} ${f3(y0+r-k)} ${f3(x+r-k)} ${f3(y0)} ${f3(x+r)} ${f3(y0)} c h`;}
+function pdfSerialize(pages,images,title){
+  const parts=[];let len=0;const offs=[];
+  const enc=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u;};
+  const push=x=>{const u=typeof x==='string'?enc(x):x;parts.push(u);len+=u.length;};
+  const begin=n=>{offs[n]=len;push(`${n} 0 obj\n`);};
+  const end=()=>push('\nendobj\n');
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const imgBase=6,pageBase=imgBase+images.length,nObj=pageBase+pages.length*2;
+  const hex=s=>{let h='FEFF';for(let i=0;i<s.length;i++)h+=s.charCodeAt(i).toString(16).padStart(4,'0').toUpperCase();return '<'+h+'>';};
+  begin(1);push('<< /Type /Catalog /Pages 2 0 R >>');end();
+  begin(2);push(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${pageBase+i*2} 0 R`).join(' ')}] >>`);end();
+  begin(3);push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');end();
+  begin(4);push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');end();
+  begin(5);push(`<< /Title ${hex(title)} /Creator ${hex('Besichtigung '+APP_VERSION)} /Producer ${hex('Besichtigung')} >>`);end();
+  images.forEach((im,i)=>{begin(imgBase+i);
+    push(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /${im.c===1?'DeviceGray':'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u8.length} >>\nstream\n`);push(im.u8);push('\nendstream');end();});
+  const xo=images.length?`/XObject << ${images.map((_,i)=>`/Im${i} ${imgBase+i} 0 R`).join(' ')} >>`:'';
+  pages.forEach((pg,i)=>{const pn=pageBase+i*2;
+    begin(pn);push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> ${xo} >> /Contents ${pn+1} 0 R >>`);end();
+    const c=pg.ops.join('\n');begin(pn+1);push(`<< /Length ${c.length} >>\nstream\n`);push(c);push('\nendstream');end();});
+  const xref=len;
+  let x=`xref\n0 ${nObj}\n0000000000 65535 f \n`;for(let n=1;n<nObj;n++)x+=`${String(offs[n]).padStart(10,'0')} 00000 n \n`;
+  push(x);push(`trailer\n<< /Size ${nObj} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function buildProtocolPdf(job,photos,names,notes,report){
+  const M=48,CW=PW-2*M,MAXY=PH-62;
+  const pages=[],images=[];let pg,y;
+  const op=s=>pg.ops.push(s);
+  const txt=(x,yb,s,size,bold,col,align,cs)=>{s=winAnsi(s);if(!s)return;let w=pdfTW(s,size,bold)+(cs||0)*s.length;const xx=align==='right'?x-w:x;
+    op(`BT /${bold?'F2':'F1'} ${size} Tf ${f3(cs||0)} Tc ${rgb(col)} ${f3(xx)} ${f3(PH-yb)} Td ${pdfStr(s)} Tj ET`);};
+  const hline=(x1,x2,yy,w,col)=>op(`${rgb(col,true)} ${w} w ${f3(x1)} ${f3(PH-yy)} m ${f3(x2)} ${f3(PH-yy)} l S`);
+  const addr=job.title||'',when=fmtDT(job.created);
+  const newPage=()=>{pg={ops:[]};pages.push(pg);
+    if(pages.length>1){txt(M,40,`Besichtigungsprotokoll – ${addr}`,8.5,false,PC.mut);hline(M,PW-M,48,0.5,PC.line);y=66;}};
+  const ensure=h=>{if(y+h>MAXY)newPage();};
+  // ---- Seite 1: Kopf
+  newPage();
+  txt(M,66,'Besichtigungsprotokoll',18,true,PC.acc);
+  const aL=pdfWrap(addr,13,true,CW-180);aL.forEach((l,i)=>txt(M,88+i*16,l,13,true,PC.txt));
+  txt(PW-M,62,`Besichtigung ${when}`,9,false,PC.mut,'right');
+  txt(PW-M,75,`${photos.length} Foto${photos.length===1?'':'s'}`,9,false,PC.mut,'right');
+  y=88+(aL.length-1)*16+12;op(`${rgb(PC.acc,true)} 2 w ${f3(M)} ${f3(PH-y)} m ${f3(PW-M)} ${f3(PH-y)} l S`);y+=14;
+  // ---- Abschnitte
+  const LBW=CW*0.36,VX=M+LBW,VW=CW-LBW,LH=13.5;
+  const sec=(letter,name)=>{ensure(40);y+=8;txt(M,y+8,`${letter} · ${name.toUpperCase()}`,8.5,true,PC.acc,null,0.7);y+=16;};
+  const row=(label,value)=>{const ll=pdfWrap(label,10,false,LBW-10),vl=pdfWrap(value,10,false,VW);const n=Math.max(ll.length,vl.length,1),h=n*LH+6;
+    ensure(h);ll.forEach((l,i)=>txt(M,y+11+i*LH,l,10,false,PC.mut));vl.forEach((l,i)=>txt(VX,y+11+i*LH,l,10,false,PC.txt));y+=h;hline(M,PW-M,y-1.5,0.5,PC.line);};
+  let any=false;
+  const v=(report&&report.v)||{};
+  const letters={'Gebäude':'A','Ausstattung':'B','Modernisierungen':'C','Restarbeiten':'D'};
+  if(repFilled(report))REPORT.forEach(s=>{
+    const its=s.items.filter(it=>itemShown(it,v)&&itemVal(it,v));if(!its.length)return;any=true;
+    sec(letters[s.sec]||'',s.sec);
+    its.forEach(it=>{
+      if(it.ty==='mod'){const m=v.mod||{},sel=it.o.filter(o=>m[o]);
+        const c2=M+CW*0.58,c3=M+CW*0.78;ensure(20);
+        txt(M,y+10,'Gewerk',8.5,false,PC.mut);txt(c2,y+10,'Anteil',8.5,false,PC.mut);txt(c3,y+10,'fertig',8.5,false,PC.mut);y+=15;hline(M,PW-M,y-1.5,0.5,PC.line);
+        sel.forEach(g=>{const gl=pdfWrap(g,10,false,c2-M-10),h=gl.length*LH+6;ensure(h);
+          gl.forEach((l,i)=>txt(M,y+11+i*LH,l,10,false,PC.txt));txt(c2,y+11,`${m[g].p} %`,10,false,PC.txt);txt(c3,y+11,m[g].y?String(m[g].y):'–',10,false,m[g].y?PC.txt:PC.mut);
+          y+=h;hline(M,PW-M,y-1.5,0.5,PC.line);});
+      }else row(it.t,itemVal(it,v));
+    });
+  });
+  const nt=(notes||[]).map(n=>n.text||'').filter(t=>t.trim()).join('\n\n');
+  if(nt.trim()){any=true;sec('E','Notizen');
+    let lines=pdfWrap(nt,10,false,CW-20);const NLH=14;
+    while(lines.length){ensure(NLH+16);const fit=Math.max(1,Math.min(lines.length,Math.floor((MAXY-y-16)/NLH)));const chunk=lines.splice(0,fit);
+      const h=chunk.length*NLH+14;op(`${rgb(PC.nbg)} ${pdfRound(M,y,CW,h,6)} f`);
+      chunk.forEach((l,i)=>txt(M+10,y+17+i*NLH,l,10,false,PC.txt));y+=h+6;}
+  }
+  // ---- Fotoübersicht
+  if(photos.length){
+    const head=()=>{txt(M,y+14,'Fotoübersicht',15,true,PC.acc);txt(PW-M,y+12,'Nummern = Dateinamen',8.5,false,PC.mut,'right');y+=30;};
+    const COLS0=3,cw0=(CW-14*(COLS0-1))/COLS0,firstRow=30+cw0*0.75+6+22+12;
+    if(any){if(y+24+firstRow>MAXY)newPage();else y+=24;}else{y+=4;}
+    head();
+    const COLS=3,GAP=14,cw=(CW-GAP*(COLS-1))/COLS,ih=cw*0.75,CAPL=11;
+    for(let i=0;i<photos.length;i+=COLS){
+      const rowItems=photos.slice(i,i+COLS);
+      const caps=rowItems.map((p,j)=>{const nm=(names[i+j]||'').replace(/\.jpg$/i,'');const m=nm.match(/^(\d+)_(.*)$/);const num=m?m[1]:String(i+j+1),label=m?m[2]:nm;
+        const nw=pdfTW(num+' ',8.5,true);return {num,nw,lines:pdfWrap(label,8.5,false,cw-nw).slice(0,2)};});
+      const capH=Math.max(...caps.map(c=>c.lines.length||1))*CAPL;
+      const h=ih+6+capH+12;
+      if(y+h>MAXY){newPage();head();}
+      for(let j=0;j<rowItems.length;j++){
+        const p=rowItems[j],x=M+j*(cw+GAP);let drawn=false;
+        try{let u8=p.thumb;if(u8 instanceof Blob)u8=await u8.arrayBuffer();u8=new Uint8Array(u8);const info=jpegInfo(u8);
+          if(info&&info.w&&info.h&&(info.c===3||info.c===1)){const k=images.length;images.push({u8,w:info.w,h:info.h,c:info.c});
+            const s=Math.max(cw/info.w,ih/info.h),dw=info.w*s,dh=info.h*s,dx=x+(cw-dw)/2,dyT=y+(ih-dh)/2;
+            op(`q ${pdfRound(x,y,cw,ih,6)} W n ${f3(dw)} 0 0 ${f3(dh)} ${f3(dx)} ${f3(PH-(dyT+dh))} cm /Im${k} Do Q`);drawn=true;}}catch(e){}
+        if(!drawn)op(`${rgb(PC.ph)} ${pdfRound(x,y,cw,ih,6)} f`);
+        const c=caps[j];txt(x,y+ih+14,c.num,8.5,true,PC.txt);c.lines.forEach((l,li)=>txt(x+c.nw,y+ih+14+li*CAPL,l,8.5,false,PC.txt));
+      }
+      y+=h;
+    }
+  }
+  if(!any&&!photos.length){y+=10;txt(M,y+10,'Keine Angaben erfasst.',10,false,PC.mut);}
+  // ---- Fußzeilen
+  pages.forEach((p,i)=>{pg=p;hline(M,PW-M,PH-42,0.5,PC.line);txt(M,PH-30,`${addr} · ${fmtDate(job.created)}`,8,false,PC.mut);txt(PW-M,PH-30,`Seite ${i+1} von ${pages.length}`,8,false,PC.mut,'right');});
+  return pdfSerialize(pages,images,`Besichtigungsprotokoll ${addr}`);
+}
+
 /* ====================== Abschließen ====================== */
 const CHUNK=20;
 function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);}
@@ -1292,6 +1472,9 @@ async function closeSheet(job0){
   try{
     for(let i=0;i<photos.length;i++){b.set(`Foto ${i+1} von ${photos.length} wird vorbereitet …`,(i+1)/(photos.length+1));const r=await getFull(photos[i].id);if(!r)throw new Error(`Foto ${i+1} ist im Gerätespeicher nicht lesbar`);files.push(new File([r],names[i],{type:'image/jpeg'}));zipParts.push({name:names[i],blob:r});}
     if(notes.length||hasRep)zipParts.push({name:'Notizen.txt',blob:new Blob([jobText(job,photos,names,notes,report)],{type:'text/plain;charset=utf-8'})});
+    b.set('Protokoll wird erstellt …',1);
+    try{zipParts.push({name:'Besichtigungsprotokoll.pdf',blob:await buildProtocolPdf(job,photos,names,notes,report)});}
+    catch(e){console.error(e);toast('⚠ Protokoll-PDF konnte nicht erstellt werden – Fotos sind trotzdem dabei');}
     b.set('ZIP wird erstellt …',1);
   }catch(e){b.close();toast('Vorbereiten fehlgeschlagen: '+e.message);return;}
   const zipBlob=await buildZip(zipParts),zipName=folder+'.zip',zipFile=new File([zipBlob],zipName,{type:'application/zip'});
@@ -1300,7 +1483,7 @@ async function closeSheet(job0){
   if(prog.split===undefined)prog.split=prog.ph.length>0;
   let chunks=[];
   const mk=()=>{chunks=[];if(!files.length)return;const n=prog.split?CHUNK:files.length;for(let i=0;i<files.length;i+=n)chunks.push(files.slice(i,i+n));};mk();
-  const subject=`Besichtigung ${job.title} – ${fmtDate(job.created)}`;
+  const subject=job.title;
   const shareOk=f=>!!(navigator.share&&navigator.canShare&&navigator.canShare({files:f}));
   const phDone=()=>prog.ph.length>=chunks.length;
   const doneAll=()=>phDone()&&prog.dl;
@@ -1318,26 +1501,33 @@ async function closeSheet(job0){
   }
   const row=(state,title,sub)=>`<div class="crow ${state}"><div class="num">${state==='done'?'✓':state==='warn'?'!':''}</div><div class="sb"><b>${title}</b>${sub?`<div class="small muted">${sub}</div>`:''}</div></div>`;
   function draw(){
-    const na=nextAction();
-    let h=`<h3>Termin abschließen</h3><p class="muted small" style="margin-top:0">${esc(job.title)}</p><div class="crows">`;
-    if(photos.length)h+=un?row('warn',`${un} Foto${un>1?'s':''} ohne Bezeichnung`,'Werden als „Foto“ exportiert. <button class="linkbtn" id="cName">Jetzt benennen</button>'):row('done',`Alle ${photos.length} Fotos benannt`);
-    if(photos.length)h+=row(phDone()?'done':'',`In Mediathek sichern`,phDone()?'Kopie in der Fotos-App':`Im Teilen-Menü „${files.length>1?'Bilder':'Bild'} sichern“ wählen`+(chunks.length>1?` · in ${chunks.length} Paketen`:''));
-    h+=row(prog.dl?'done':'',`ZIP in Dateien sichern`,prog.dl?`„${esc(zipName)}“`:`„${esc(zipName)}“ (${fmtSize(zipBlob.size)}) – im Teilen-Menü „In Dateien sichern“ → Downloads → „Sichern“`);
-    h+=`</div>`;
+    const na=nextAction(),pd=phDone();
+    let h=`<div class="csHead"><h3>Termin abschließen</h3><button class="ibtn csX" id="cX" aria-label="Schließen">${ICON.close}</button></div><p class="muted small" style="margin-top:0">${esc(job.title)}</p>`;
+    if(photos.length&&un)h+=`<div class="crows">${row('warn',`${un} Foto${un>1?'s':''} ohne Bezeichnung`,'Werden als „Foto“ exportiert. <button class="linkbtn" id="cName">Jetzt benennen</button>')}</div>`;
     if(fb)h+=`<div class="fb">${fb}</div>`;
-    if(doneAll())h+=`<details class="howto"${job.archived?'':' open'}><summary>So lädst du die Fotos in LORA hoch</summary><ol><li>In der App „Dateien“ › Downloads einmal auf „${esc(zipName)}“ tippen – es entsteht der Ordner „${esc(folder)}“.</li><li>LORA in Safari öffnen und den Auftrag aufrufen.</li><li>Beim Foto-Upload „Datei auswählen“ tippen, nicht „Fotomediathek“ – sonst fehlen die Bezeichnungen.</li><li>Downloads › „${esc(folder)}“ öffnen, oben „Auswählen“, alle Fotos markieren, „Öffnen“. Die Reihenfolge stimmt durch die Nummern.</li></ol></details>`;
+    const act=(id,cls,label,sub)=>`<button class="btn act ${cls}" id="${id}"><span class="aL">${label}</span>${sub?`<span class="aS">${sub}</span>`:''}</button>`;
+    h+='<div class="stack acts">';
+    if(photos.length){
+      const lbl=pd?`✓ ${files.length} Foto${files.length>1?'s':''} in Mediathek gesichert`:(na&&na.k==='ph'?na.label:'Fotos in Mediathek sichern');
+      h+=act('cPh',pd?'done':(na&&na.k==='ph'?'primary':''),lbl,pd?'Nochmals antippen zum erneuten Sichern':`Im Teilen-Menü „${files.length>1?'Bilder':'Bild'} sichern“ wählen`+(chunks.length>1?` · ${chunks.length} Pakete`:''));
+    }
+    h+=act('cDl',prog.dl?'done':(na&&na.k==='dl'?'primary':''),prog.dl?'✓ ZIP in Dateien gesichert':'ZIP in Dateien sichern',prog.dl?`„${esc(zipName)}“ · nochmals antippen zum erneuten Sichern`:`${fmtSize(zipBlob.size)} · Teilen-Menü „In Dateien sichern“ → Downloads`);
     const big=zipBlob.size>20e6;
-    h+=`<div class="stack">${na?`<button class="btn primary big" id="cGo">${esc(na.label)}</button>`:''}<button class="btn mailbtn" id="cMail">${ICON.mail}<span>Per Mail senden</span><span class="muted small">ZIP · ${fmtSize(zipBlob.size)}</span></button>${big?'<div class="small muted" style="text-align:center;margin-top:-4px">Groß – Mail bietet dann ggf. „Mail Drop“ an.</div>':''}${job.archived?'<button class="btn" id="cUnarch">Aus dem Archiv zurückholen</button>':''}<button class="btn" id="cX">${doneAll()?'Fertig':'Später weitermachen'}</button></div>
-      <details class="more"><summary>Weitere Optionen</summary><div class="stack"><button class="btn" id="cDlAgain">ZIP erneut in Dateien sichern</button><button class="btn" id="cShareZip">ZIP als Browser-Download</button>${photos.length?'<button class="btn" id="cPhAgain">Erneut in Mediathek sichern</button>':''}</div></details>`;
+    h+=`<button class="btn act mailbtn" id="cMail"><span class="aL">${ICON.mail}<span>Per Mail senden</span></span><span class="aS">Betreff „${esc(subject)}“ · ZIP ${fmtSize(zipBlob.size)}${big?' · ggf. „Mail Drop“':''}</span></button>`;
+    if(na&&na.k==='arch')h+=`<button class="btn primary big" id="cArch">Nach dem LORA-Upload archivieren</button>`;
+    if(job.archived)h+='<button class="btn" id="cUnarch">Aus dem Archiv zurückholen</button>';
+    h+='</div>';
+    if(doneAll())h+=`<details class="howto"${job.archived?'':' open'}><summary>So lädst du die Fotos in LORA hoch</summary><ol><li>In der App „Dateien“ › Downloads einmal auf „${esc(zipName)}“ tippen – es entsteht der Ordner „${esc(folder)}“.</li><li>LORA in Safari öffnen und den Auftrag aufrufen.</li><li>Beim Foto-Upload „Datei auswählen“ tippen, nicht „Fotomediathek“ – sonst fehlen die Bezeichnungen.</li><li>Downloads › „${esc(folder)}“ öffnen, oben „Auswählen“, alle Fotos markieren, „Öffnen“. Die Reihenfolge stimmt durch die Nummern.</li></ol></details>`;
+    h+=`<details class="more"><summary>Weitere Optionen</summary><div class="stack"><button class="btn" id="cShareZip">ZIP als Browser-Download</button></div></details>`;
     const c=$('#cs',s.sheet);c.innerHTML=h;
     const g=id=>$(id,c);
     if(g('#cName'))g('#cName').onclick=()=>{s.el.remove();editPhotos(photos,photos.findIndex(p=>p.unnamed));};
     g('#cX').onclick=s.close;
-    if(g('#cGo'))g('#cGo').onclick=()=>run(na);
-    g('#cDlAgain').onclick=()=>run({k:'dl'});
+    if(g('#cPh'))g('#cPh').onclick=()=>{if(phDone())prog.ph=[];const ci=chunks.findIndex((_,i)=>!prog.ph.includes(i));run({k:'ph',c:ci<0?0:ci});};
+    g('#cDl').onclick=()=>run({k:'dl'});
     g('#cMail').onclick=()=>run({k:'mail'});
+    if(g('#cArch'))g('#cArch').onclick=()=>run({k:'arch'});
     g('#cShareZip').onclick=()=>{downloadBlob(zipFile,zipName);toast('Download gestartet – funktioniert nur im Browser, nicht in der installierten App');};
-    if(g('#cPhAgain'))g('#cPhAgain').onclick=()=>{prog.ph=[];draw();};
     if(g('#cUnarch'))g('#cUnarch').onclick=async()=>{const cur=await dbGet('jobs',job.id);cur.archived=false;await dbPut('jobs',cur);s.close();toast('Zurückgeholt');};
   }
   function shareFail(e){
@@ -1348,7 +1538,7 @@ async function closeSheet(job0){
     if(na.k==='ph'){
       const fl=chunks[na.c];
       const ok=async()=>{if(!prog.ph.includes(na.c))prog.ph.push(na.c);await persist();
-        fb=`<span class="big">✓</span><b>${fl.length} Foto${fl.length>1?'s':''} in der Mediathek gesichert.</b><div class="small muted">Zu finden in der Fotos-App unter „Zuletzt hinzugefügt“.</div>`;toast(`✓ ${fl.length} Foto${fl.length>1?'s':''} gesichert`);draw();};
+        fb='';toast(`✓ ${fl.length} Foto${fl.length>1?'s':''} gesichert`);draw();};
       if(!shareOk(fl)){toast('Sichern in Fotos ist hier nicht verfügbar');return;}
       navigator.share({files:fl}).then(ok).catch(e=>{
         if(e&&e.name!=='AbortError'&&!prog.split&&files.length>CHUNK){prog.split=true;prog.ph=[];mk();
@@ -1357,12 +1547,12 @@ async function closeSheet(job0){
     }else if(na.k==='dl'){
       if(!shareOk([zipFile])){fb=`<b>⚠ Teilen von Dateien ist hier nicht verfügbar.</b><div class="small muted">Unter „Weitere Optionen“ den Browser-Download versuchen.</div>`;draw();return;}
       navigator.share({files:[zipFile]}).then(async()=>{prog.dl=true;await persist();
-        fb=`<span class="big">✓</span><b>„${esc(zipName)}“ gesichert.</b><div class="small muted">In „Dateien“ › Downloads einmal auf die ZIP tippen – dann entsteht der Ordner „${esc(folder)}“.</div>`;
+        fb='';
         toast('✓ ZIP gesichert');draw();}).catch(e=>shareFail(e));
     }else if(na.k==='mail'){
       if(!shareOk([zipFile])){fb='<b>⚠ Teilen von Dateien ist hier nicht verfügbar.</b>';draw();return;}
-      navigator.share({files:[zipFile],title:subject,text:`Besichtigungsunterlagen im Anhang: ${photos.length} Fotos${notes.length?' und Notizen':''}.`}).then(()=>{
-        fb=`<span class="big">✓</span><b>An Mail übergeben.</b><div class="small muted">Betreff: „${esc(subject)}“. Zählt nicht als Sicherung – dafür „ZIP in Dateien sichern“.</div>`;toast('✓ An Mail übergeben');draw();
+      navigator.share({files:[zipFile],title:subject,text:`Besichtigungsunterlagen im Anhang: Protokoll (PDF) und ${photos.length} Foto${photos.length===1?'':'s'}.`}).then(()=>{
+        fb='';toast('✓ An Mail übergeben');draw();
       }).catch(e=>shareFail(e));
     }else if(na.k==='arch'){
       (async()=>{const cur=await dbGet('jobs',job.id);cur.archived=true;cur.archivedAt=Date.now();await dbPut('jobs',cur);s.el.remove();toast('✓ Archiviert');location.hash='#/';})();
