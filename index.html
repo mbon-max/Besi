@@ -393,7 +393,7 @@ body:has(#modal .overlay) #toast{bottom:auto;top:calc(env(safe-area-inset-top) +
 <script>
 'use strict';
 /* ====================== Grundlagen ====================== */
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.14.1';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
@@ -1487,7 +1487,7 @@ async function closeSheet(job0){
   const shareOk=f=>!!(navigator.share&&navigator.canShare&&navigator.canShare({files:f}));
   const phDone=()=>prog.ph.length>=chunks.length;
   const doneAll=()=>phDone()&&prog.dl;
-  let fb='';            // Rückmeldung des letzten Schritts
+  let fb='',subjCopied=false;  // Rückmeldung des letzten Schritts
   const s=openSheet('<div id="cs"></div>',{onClose:()=>render(true)});
   async function persist(){
     const cur=await dbGet('jobs',job.id);cur.closeProg=prog;
@@ -1513,7 +1513,7 @@ async function closeSheet(job0){
     }
     h+=act('cDl',prog.dl?'done':(na&&na.k==='dl'?'primary':''),prog.dl?'✓ ZIP in Dateien gesichert':'ZIP in Dateien sichern',prog.dl?`„${esc(zipName)}“ · nochmals antippen zum erneuten Sichern`:`${fmtSize(zipBlob.size)} · Teilen-Menü „In Dateien sichern“ → Downloads`);
     const big=zipBlob.size>20e6;
-    h+=`<button class="btn act mailbtn" id="cMail"><span class="aL">${ICON.mail}<span>Per Mail senden</span></span><span class="aS">Betreff „${esc(subject)}“ · ZIP ${fmtSize(zipBlob.size)}${big?' · ggf. „Mail Drop“':''}</span></button>`;
+    h+=`<button class="btn act mailbtn" id="cMail"><span class="aL">${ICON.mail}<span>Per Mail senden</span></span><span class="aS">Betreff „${esc(subject)}“ wird kopiert – in Mail ins Betreff-Feld tippen › Einsetzen</span></button>`;
     if(na&&na.k==='arch')h+=`<button class="btn primary big" id="cArch">Nach dem LORA-Upload archivieren</button>`;
     if(job.archived)h+='<button class="btn" id="cUnarch">Aus dem Archiv zurückholen</button>';
     h+='</div>';
@@ -1551,9 +1551,13 @@ async function closeSheet(job0){
         toast('✓ ZIP gesichert');draw();}).catch(e=>shareFail(e));
     }else if(na.k==='mail'){
       if(!shareOk([zipFile])){fb='<b>⚠ Teilen von Dateien ist hier nicht verfügbar.</b>';draw();return;}
+      if(!subjCopied){try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(subject).catch(()=>{});subjCopied=true;}catch(e){}}
+      else subjCopied=false;
       navigator.share({files:[zipFile],title:subject,text:`Besichtigungsunterlagen im Anhang: Protokoll (PDF) und ${photos.length} Foto${photos.length===1?'':'s'}.`}).then(()=>{
-        fb='';toast('✓ An Mail übergeben');draw();
-      }).catch(e=>shareFail(e));
+        fb='';toast('✓ An Mail übergeben');subjCopied=false;draw();
+      }).catch(e=>{
+        if(e&&e.name==='NotAllowedError'){fb='<b>Betreff ist kopiert.</b><div class="small muted">Bitte noch einmal auf „Per Mail senden“ tippen.</div>';subjCopied=true;draw();return;}
+        shareFail(e);});
     }else if(na.k==='arch'){
       (async()=>{const cur=await dbGet('jobs',job.id);cur.archived=true;cur.archivedAt=Date.now();await dbPut('jobs',cur);s.el.remove();toast('✓ Archiviert');location.hash='#/';})();
     }
